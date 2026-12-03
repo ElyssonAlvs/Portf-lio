@@ -11,6 +11,7 @@ import { Publications } from './components/sections/Publications/Publications'
 import { Contact } from './components/sections/Contact/Contact'
 import { ProjectDetail } from './pages/ProjectDetail/ProjectDetail'
 import { ChatWidget } from './components/chat/ChatWidget'
+import { NeuralBackground } from './components/layout/NeuralBackground'
 
 interface HomeProps {
   setActiveTab: (tab: string) => void
@@ -119,10 +120,11 @@ function App() {
   }, [language, location.pathname])
 
   return (
-    <div style={{ paddingTop: '56px', display: 'flex', flexDirection: 'column', minHeight: '100vh' }}>
+    <div style={{ paddingTop: '56px', display: 'flex', flexDirection: 'column', minHeight: '100vh', position: 'relative' }}>
+      <NeuralBackground />
       <Header activeTab={activeTab} setActiveTab={setActiveTab} />
       
-      <main className="container flex-grow py-6 md:py-10">
+      <main className="container flex-grow py-6 md:py-10" style={{ position: 'relative', zIndex: 1 }}>
         <Routes>
           <Route path="/" element={<HomePage setActiveTab={setActiveTab} />} />
           <Route path="/project/:projectId" element={<ProjectDetail />} />

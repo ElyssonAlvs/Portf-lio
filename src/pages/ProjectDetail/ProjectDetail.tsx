@@ -29,29 +29,72 @@ const ExternalIcon = () => (
   </svg>
 );
 
-const ShieldAlertIcon = () => (
-  <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-[var(--state-guardrail)] shrink-0">
-    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-    <line x1="12" y1="8" x2="12" y2="12" />
-    <line x1="12" y1="16" x2="12.01" y2="16" />
-  </svg>
-);
-
-const ShieldCheckIcon = () => (
-  <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-[var(--state-verified)] shrink-0">
-    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-    <polyline points="9 12 11 14 15 10" />
-  </svg>
-);
-
-const GitBranchIcon = () => (
-  <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-    <line x1="6" y1="3" x2="6" y2="15" />
-    <circle cx="18" cy="6" r="3" />
-    <circle cx="6" cy="18" r="3" />
-    <path d="M18 9a9 9 0 0 1-9 9" />
-  </svg>
-);
+const TECH_USAGE: Record<string, { pt: string; en: string }> = {
+  FastMCP: {
+    pt: 'Isola as ferramentas do agente via protocolo MCP (stdio), evitando acesso direto do modelo ao banco.',
+    en: 'Isolates agent tools via MCP (stdio), preventing direct model access to the database.',
+  },
+  LangGraph: {
+    pt: 'Orquestra o fluxo em grafo de estados, controlando transições, ciclos e retomada de execução.',
+    en: 'Orchestrates the workflow as a state graph, controlling transitions, loops, and execution resume.',
+  },
+  LangChain: {
+    pt: 'Padroniza a comunicação com os LLMs, prompts estruturados e parsing de respostas.',
+    en: 'Standardizes LLM communication, structured prompts, and response parsing.',
+  },
+  LangSmith: {
+    pt: 'Registra telemetria de execução, latência, consumo de tokens e taxa de sucesso dos experimentos.',
+    en: 'Tracks execution telemetry, latency, token usage, and experiment success rates.',
+  },
+  PostgreSQL: {
+    pt: 'Persistência relacional transacional (ACID) para garantir consistência dos dados e evitar conflitos.',
+    en: 'Transactional relational storage (ACID) ensuring data consistency and preventing conflicts.',
+  },
+  Docker: {
+    pt: 'Empacota aplicação e banco em containers reproduzíveis para desenvolvimento e produção.',
+    en: 'Packages app and database into reproducible containers for development and production.',
+  },
+  Groq: {
+    pt: 'Fornece inferência de LLM em baixa latência (LPU) para extração e raciocínio rápido.',
+    en: 'Provides low-latency LLM inference (LPU) for fast extraction and reasoning.',
+  },
+  Python: {
+    pt: 'Linguagem principal do backend, regras de negócio, tipagem e scripts de execução.',
+    en: 'Core backend language for business logic, typing, and execution scripts.',
+  },
+  n8n: {
+    pt: 'Recebe webhooks do Telegram, sanitiza entradas e roteia eventos para a API.',
+    en: 'Receives Telegram webhooks, sanitizes inputs, and routes events to the API.',
+  },
+  ChromaDB: {
+    pt: 'Banco vetorial para indexar histórico e realizar buscas semânticas por contexto.',
+    en: 'Vector database for indexing history and running contextual semantic searches.',
+  },
+  Telegram: {
+    pt: 'Interface conversacional onde o usuário envia despesas por texto ou áudio.',
+    en: 'Conversational interface where users submit expenses via text or audio.',
+  },
+  FastAPI: {
+    pt: 'Expõe endpoints REST assíncronos de alta performance e executa os cálculos determinísticos.',
+    en: 'Exposes high-performance async REST endpoints and executes deterministic calculations.',
+  },
+  CrewAI: {
+    pt: 'Coordena múltiplos agentes especialistas (Planejador, Executor, Revisor) em tarefas abertas.',
+    en: 'Coordinates multiple specialist agents (Planner, Executor, Reviewer) on open-ended tasks.',
+  },
+  Pydantic: {
+    pt: 'Valida contratos de entrada e saída em tempo de execução com tipagem estrita.',
+    en: 'Validates input and output contracts at runtime with strict typing.',
+  },
+  Ollama: {
+    pt: 'Permite executar modelos localmente (offline) sem depender de APIs externas.',
+    en: 'Enables running local models (offline) without relying on external APIs.',
+  },
+  pytest: {
+    pt: 'Executa a suíte de testes automatizados (343 testes) garantindo confiabilidade das regras.',
+    en: 'Runs the automated test suite (343 tests) ensuring rule reliability.',
+  },
+};
 
 export const ProjectDetail = () => {
   const { projectId } = useParams<{ projectId: string }>();
@@ -101,33 +144,26 @@ export const ProjectDetail = () => {
     );
   }
 
-  const categoryTag = project.category[language];
-  const stackString = project.tags
-    .map((tag) => (typeof tag === 'string' ? tag : tag[language]))
-    .join(' · ');
-
   return (
     <div className={styles.detailContainer}>
       {/* Botão Superior Voltar */}
       <div>
         <button type="button" onClick={handleBackToPortfolio} className={styles.backBtn}>
           <ArrowLeftIcon />
-          <span>← {t.back}</span>
+          <span>{t.back}</span>
         </button>
       </div>
 
       {/* Header do Projeto */}
       <header className={styles.headerSection}>
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <span className={styles.categoryBadge}>
-            {categoryTag}
-          </span>
+          <h1 className={styles.title}>{project.name}</h1>
 
           <Button
             asChild
             variant="outline"
             size="sm"
-            className="h-8 px-3 border border-[var(--border)] text-[var(--text-primary)] hover:border-[var(--accent)] font-mono text-xs gap-1.5 transition-colors"
+            className="h-9 px-3 rounded-sm border-[1.5px] border-[var(--border-strong)] bg-[var(--surface)] text-[var(--text-primary)] shadow-[3px_3px_0px_var(--border)] hover:border-[var(--accent)] hover:shadow-[4px_4px_0px_var(--accent)] font-mono text-xs gap-1.5 transition-all"
           >
             <a href={project.url} target="_blank" rel="noreferrer">
               <span>{t.github_repo}</span>
@@ -136,93 +172,77 @@ export const ProjectDetail = () => {
           </Button>
         </div>
 
-        <h1 className={styles.title}>{project.name}</h1>
         <p className={styles.subtitle}>{project.subtitle[language]}</p>
-
-        {/* Tags de Tecnologias em Texto Mono Limpo */}
-        <p className={styles.techStack}>
-          {stackString}
-        </p>
-
-        {/* Métricas Reais de Engenharia em Faixa Horizontal */}
-        <div className={styles.metricsStrip}>
-          {project.metrics.map((metric, idx) => (
-            <div key={idx} className={styles.metricItem}>
-              <span className={styles.metricLabel}>
-                {metric.label[language]}:
-              </span>
-              <span className={styles.metricValue}>
-                {metric.value}
-              </span>
-            </div>
-          ))}
-        </div>
       </header>
 
-      {/* Visão Geral: Risco Mitigado & Solução Arquitetural */}
-      <section className={styles.overviewSection}>
-        <div className={styles.overviewBlock}>
-          <div className={`${styles.overviewTitle} text-[var(--state-guardrail)]`}>
-            <ShieldAlertIcon />
-            <span>{t.mitigated_risk}</span>
-          </div>
-          <p className={styles.overviewText}>{project.problem[language]}</p>
-        </div>
-
-        <div className={styles.overviewBlock}>
-          <div className={`${styles.overviewTitle} text-[var(--state-verified)]`}>
-            <ShieldCheckIcon />
-            <span>{t.architectural_solution}</span>
-          </div>
-          <p className={styles.overviewText}>{project.solution[language]}</p>
-        </div>
-      </section>
-
-      {/* Topologia de Arquitetura em Pipeline Semântico */}
-      <section className={styles.sectionBlock}>
-        <div className="flex items-center justify-between">
-          <h2 className={styles.sectionHeading}>
-            <GitBranchIcon />
-            <span>{t.topology_title}</span>
+      {/* 1. Contexto & 2. Como foi feito */}
+      <section className="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <div className="rounded-sm border-[1.5px] border-[var(--border-strong)] bg-[var(--surface)] p-5 shadow-[4px_4px_0px_var(--border)] flex flex-col gap-2">
+          <h2 className="font-mono text-xs font-bold uppercase tracking-wider text-[var(--accent)]">
+            {language === 'pt' ? '1. Contexto' : '1. Context'}
           </h2>
-          <span className="text-xs font-mono text-[var(--text-muted)] hidden sm:inline-block">
-            {t.interactive_hint}
-          </span>
+          <p className="text-sm leading-relaxed text-[var(--text-secondary)]">
+            {project.problem[language]}
+          </p>
         </div>
 
-        <ArchitectureDiagram project={project} language={language} />
+        <div className="rounded-sm border-[1.5px] border-[var(--border-strong)] bg-[var(--surface)] p-5 shadow-[4px_4px_0px_var(--border)] flex flex-col gap-2">
+          <h2 className="font-mono text-xs font-bold uppercase tracking-wider text-[var(--accent)]">
+            {language === 'pt' ? '2. Como foi feito' : '2. How it was built'}
+          </h2>
+          <p className="text-sm leading-relaxed text-[var(--text-secondary)]">
+            {project.solution[language]}
+          </p>
+          <p className="text-xs leading-relaxed text-[var(--text-muted)] pt-2 border-t border-[var(--border)]">
+            <strong className="text-[var(--text-primary)]">{project.adr.decision[language]}:</strong>{' '}
+            {project.adr.rationale[language]}
+          </p>
+        </div>
       </section>
 
-      {/* Registro de Decisões de Arquitetura (ADR) */}
-      <section className={styles.sectionBlock}>
-        <h2 className={styles.sectionHeading}>
-          <span>{t.adr_title}</span>
+      {/* 3. Tecnologias usadas — como e para quê */}
+      <section className="flex flex-col gap-3">
+        <h2 className="font-mono text-xs font-bold uppercase tracking-wider text-[var(--text-primary)]">
+          {language === 'pt'
+            ? '3. Tecnologias usadas — como e para quê'
+            : '3. Technologies used — how and why'}
         </h2>
 
-        <div className={styles.adrContainer}>
-          <table className={styles.adrTable}>
-            <thead>
-              <tr>
-                <th style={{ width: '28%' }}>{t.adr_decision}</th>
-                <th style={{ width: '28%' }}>{t.adr_rejected}</th>
-                <th style={{ width: '44%' }}>{t.adr_rationale}</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td className="font-mono font-bold text-[var(--accent)] text-xs">
-                  {project.adr.decision[language]}
-                </td>
-                <td className="font-mono text-xs text-[var(--text-muted)] line-through decoration-[var(--state-guardrail)]">
-                  {project.adr.discarded[language]}
-                </td>
-                <td className="text-xs text-[var(--text-secondary)]">
-                  {project.adr.rationale[language]}
-                </td>
-              </tr>
-            </tbody>
-          </table>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+          {project.tags.map((tag, idx) => {
+            const label = typeof tag === 'string' ? tag : tag[language];
+            const usage = TECH_USAGE[label]?.[language] ?? (
+              language === 'pt'
+                ? 'Componente central na arquitetura e execução do projeto.'
+                : 'Core component in the project architecture and runtime.'
+            );
+
+            return (
+              <div
+                key={idx}
+                className="rounded-sm border-[1.5px] border-[var(--border-strong)] bg-[var(--surface)] p-3.5 shadow-[3px_3px_0px_var(--border)] flex flex-col gap-1.5"
+              >
+                <span className="font-mono text-xs font-bold text-[var(--accent)]">
+                  {label}
+                </span>
+                <p className="text-xs leading-relaxed text-[var(--text-secondary)]">
+                  {usage}
+                </p>
+              </div>
+            );
+          })}
         </div>
+      </section>
+
+      {/* 4. Pipeline dos dados (Início -> Etapas -> Retorno Final) */}
+      <section className="flex flex-col gap-3">
+        <h2 className="font-mono text-xs font-bold uppercase tracking-wider text-[var(--text-primary)]">
+          {language === 'pt'
+            ? '4. Pipeline dos dados (Início → Etapas → Retorno Final)'
+            : '4. Data Pipeline (Input → Stages → Final Output)'}
+        </h2>
+
+        <ArchitectureDiagram project={project} language={language} />
       </section>
 
       {/* Navegação Inferior Anterior / Próximo */}
@@ -249,7 +269,7 @@ export const ProjectDetail = () => {
             </Link>
           ) : (
             <button type="button" onClick={handleBackToPortfolio} className={styles.navBtn}>
-              <span>{t.back}</span>
+              <span>{t.portfolio_home}</span>
               <ArrowRightIcon />
             </button>
           )}

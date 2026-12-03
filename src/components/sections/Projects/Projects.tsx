@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { motion } from 'framer-motion';
 import { useLanguage } from '../../../contexts/LanguageContext';
 import { translations } from '../../../i18n/translations';
 import { projects } from '../../../data/projects';
@@ -29,46 +30,43 @@ export const Projects = () => {
     <AnimatedSection id="projects" className="w-full">
       <SectionTitle title={t.title} />
 
-      <div className={styles.list}>
-        {projects.map((project) => {
-          const category = project.category[language];
-          const primaryMetric = project.metrics[0];
-          const stackString = project.tags
-            .map((tag) => (typeof tag === 'string' ? tag : tag[language]))
-            .join(' · ');
-
+      <div className={styles.grid}>
+        {projects.map((project, index) => {
           return (
-            <article key={project.id} className={styles.item}>
-              {/* Linha Superior: Nome + Categoria à esquerda | Métrica à direita */}
-              <div className={styles.itemHeader}>
-                <div className={styles.itemTitleGroup}>
-                  <h3 className={styles.projectName}>
-                    {project.name}
-                  </h3>
-                  <span className={styles.categoryBadge}>
-                    {category}
-                  </span>
-                </div>
+            <motion.article
+              key={project.id}
+              className={styles.card}
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: '-40px' }}
+              transition={{ duration: 0.35, delay: index * 0.08, ease: [0.16, 1, 0.3, 1] }}
+            >
+              <div className={styles.cardBody}>
+                {/* Título do Projeto */}
+                <h3 className={styles.projectName}>
+                  {project.name}
+                </h3>
 
-                {primaryMetric && (
-                  <div className={styles.metricGroup} title={primaryMetric.label[language]}>
-                    <span className={styles.metricLabel}>{primaryMetric.label[language]}:</span>
-                    <span className={styles.metricValue}>{primaryMetric.value}</span>
-                  </div>
-                )}
+                {/* Descrição Factual e Concisa */}
+                <p className={styles.itemDesc}>
+                  {project.description[language]}
+                </p>
               </div>
 
-              {/* Linha do Meio: Descrição Factual e Concisa */}
-              <p className={styles.itemDesc}>
-                {project.description[language]}
-              </p>
-
-              {/* Linha Inferior: Stack com · à esquerda | Ações à direita */}
-              <div className={styles.itemFooter}>
-                <div className={styles.techStack}>
-                  {stackString}
+              <div className={styles.cardFooter}>
+                {/* Stacks usadas no projeto */}
+                <div className={styles.techStackList}>
+                  {project.tags.map((tag, idx) => {
+                    const label = typeof tag === 'string' ? tag : tag[language];
+                    return (
+                      <span key={idx} className={styles.techTag}>
+                        {label}
+                      </span>
+                    );
+                  })}
                 </div>
 
+                {/* Ações */}
                 <div className={styles.actions}>
                   <Link
                     to={`/project/${project.id}`}
@@ -91,7 +89,7 @@ export const Projects = () => {
                   </a>
                 </div>
               </div>
-            </article>
+            </motion.article>
           );
         })}
       </div>

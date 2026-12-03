@@ -14,22 +14,23 @@ export const Skills = () => {
       <SectionTitle title={t.title} />
 
       <div className={styles.matrix}>
-        {skillCategories.map((category, index) => {
-          const itemsString = category.items
-            .map((item) => (typeof item === 'string' ? item : item[language]))
-            .join(' · ');
-
-          return (
-            <div key={index} className={styles.row}>
-              <div className={styles.categoryTitle}>
-                {category.category[language]}
-              </div>
-              <div className={styles.skillsText}>
-                {itemsString}
-              </div>
+        {skillCategories.map((category, index) => (
+          <div key={index} className={styles.card}>
+            <div className={styles.categoryTitle}>
+              {category.category[language]}
             </div>
-          );
-        })}
+            <div className={styles.tagList}>
+              {category.items.map((item, idx) => {
+                const label = typeof item === 'string' ? item : item[language];
+                return (
+                  <span key={idx} className={styles.techTag}>
+                    {label}
+                  </span>
+                );
+              })}
+            </div>
+          </div>
+        ))}
       </div>
     </AnimatedSection>
   );

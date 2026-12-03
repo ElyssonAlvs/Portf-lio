@@ -10,7 +10,7 @@ export const translations = {
     },
     hero: {
       greeting: "Olá, eu sou",
-      role: "Engenheiro de Software · Backend & IA",
+      role: "Desenvolvedor BackEnd | IA",
       cta_projects: "Ver Projetos",
       cta_ai: "Perguntar à IA",
       cta_github: "GitHub",
@@ -37,7 +37,7 @@ export const translations = {
       title: "Projetos",
       section_tag: "SISTEMAS DE PRODUÇÃO & ARQUITETURA",
       section_desc: "Aplicações desenhadas com isolamento de transações, controle estrito de concorrência, otimização de tokens e guardrails de segurança determinísticos.",
-      view_architecture: "Ver Arquitetura e Decisões",
+      view_architecture: "Ver Arquitetura",
       github_repo: "GitHub",
       metrics: "Métricas em Produção",
       architecture_title: "Topologia de Arquitetura & Fluxo"
@@ -126,7 +126,7 @@ export const translations = {
     },
     hero: {
       greeting: "Hi, I'm",
-      role: "Software Engineer · Backend & AI",
+      role: "Backend Developer | AI",
       cta_projects: "View Projects",
       cta_ai: "Ask AI",
       cta_github: "GitHub",
@@ -153,7 +153,7 @@ export const translations = {
       title: "Projects",
       section_tag: "PRODUCTION SYSTEMS & ARCHITECTURE",
       section_desc: "Systems designed with transactional isolation, concurrency locks, token cost optimization, and deterministic safety guardrails.",
-      view_architecture: "View Architecture & Decisions",
+      view_architecture: "View Architecture",
       github_repo: "GitHub",
       metrics: "Production Metrics",
       architecture_title: "Architecture Topology & Flow"

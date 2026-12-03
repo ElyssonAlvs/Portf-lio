@@ -4,11 +4,11 @@
 
 /* ── Semântica Global & Fontes ─────────────────────────────────────────── */
 :root {
-  --font-display: 'Bricolage Grotesque', sans-serif;
-  --font-body: 'Albert Sans', sans-serif;
+  --font-display: 'JetBrains Mono', monospace;
+  --font-body: 'JetBrains Mono', monospace;
   --font-mono: 'JetBrains Mono', monospace;
   --transition-smooth: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-  --container-max: clamp(1040px, 88vw, 1140px);
+  --container-max: clamp(960px, 86vw, 1180px);
 
   /* Default Tokens: Dark Mode (Contraste Noturno em Camadas & Alto Contraste WCAG AAA) */
   --bg: #0a0e17;

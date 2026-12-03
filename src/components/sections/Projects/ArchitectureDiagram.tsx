@@ -1,370 +1,329 @@
-import { useState, type KeyboardEvent } from 'react';
+import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { translations } from '../../../i18n/translations';
 import type { Project } from '../../../data/projects';
-import styles from './ArchitectureDiagram.module.css';
 
 interface ArchitectureDiagramProps {
   project: Project;
   language: 'pt' | 'en';
 }
 
-const ShieldCheckIcon = () => (
-  <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-    <polyline points="9 12 11 14 15 10" />
+interface UmlClassSpec {
+  className: string;
+  attributes: string;
+  method: string;
+}
+
+const UML_CLASS_SPECS: Record<string, UmlClassSpec> = {
+  // Agentic Triage Engine
+  'agentic-triage:client': {
+    className: 'WebhookController',
+    attributes: 'req: TriagePayload',
+    method: 'ingest(req) → Context',
+  },
+  'agentic-triage:router': {
+    className: 'ZeroCostRouter',
+    attributes: 'sqlRules: QueryMap',
+    method: 'route(ctx) → Decision',
+  },
+  'agentic-triage:langgraph': {
+    className: 'TriageStateGraph',
+    attributes: 'state: AgentState',
+    method: 'step(state) → Action',
+  },
+  'agentic-triage:fastmcp': {
+    className: 'FastMCPStdio',
+    attributes: 'transport: stdio',
+    method: 'invoke(tool) → Result',
+  },
+  'agentic-triage:db': {
+    className: 'PostgresACIDRepo',
+    attributes: 'pool: AsyncPG',
+    method: 'commitTx() → SlotDTO',
+  },
+  'agentic-triage:hil': {
+    className: 'SupervisorGate',
+    attributes: 'interrupt: bool',
+    method: 'approve() → FinalTriage',
+  },
+
+  // FinanceBOT
+  'finance-bot:telegram': {
+    className: 'TelegramBotUI',
+    attributes: 'update: MsgEvent',
+    method: 'parseInput() → RawMsg',
+  },
+  'finance-bot:n8n': {
+    className: 'WebhookSwitch',
+    attributes: 'schema: EventRule',
+    method: 'sanitize() → CleanDTO',
+  },
+  'finance-bot:groq': {
+    className: 'GroqLlamaClient',
+    attributes: 'model: llama-3.3-70b',
+    method: 'extract() → ExpenseJSON',
+  },
+  'finance-bot:fastapi': {
+    className: 'AnalyticsService',
+    attributes: 'ledger: DecimalStore',
+    method: 'compute() → Balance',
+  },
+  'finance-bot:chromadb': {
+    className: 'ChromaVectorStore',
+    attributes: 'index: Embeddings',
+    method: 'query(ctx) → Report',
+  },
+
+  // TaskAgentV2
+  'task-agent:ui': {
+    className: 'ChatGatewayUI',
+    attributes: 'goal: TaskPrompt',
+    method: 'dispatch() → TaskDTO',
+  },
+  'task-agent:gateway': {
+    className: 'DualEngineRouter',
+    attributes: 'mode: EngineType',
+    method: 'selectEngine() → Mode',
+  },
+  'task-agent:crewai': {
+    className: 'CrewAISpecialists',
+    attributes: 'agents: Agent[3]',
+    method: 'collaborate() → Draft',
+  },
+  'task-agent:langgraph': {
+    className: 'StrictFlowGraph',
+    attributes: 'schema: PydanticV2',
+    method: 'execute() → Verified',
+  },
+  'task-agent:domain_db': {
+    className: 'TaskDomainDB',
+    attributes: 'auditLog: Postgres',
+    method: 'persist() → TaskResult',
+  },
+
+  // REIC_WESAAC_code
+  'reic-wesaac-code:cli': {
+    className: 'ScenarioRunnerCLI',
+    attributes: 'scenario: ScenarioDTO',
+    method: 'load() → SprintInput',
+  },
+  'reic-wesaac-code:configs': {
+    className: 'PromptYAMLRegistry',
+    attributes: 'prompts: BARTConfig',
+    method: 'bind(role) → Prompt',
+  },
+  'reic-wesaac-code:langgraph': {
+    className: 'BDISprintGraph',
+    attributes: 'agents: BDIState',
+    method: 'deliberate() → Plan',
+  },
+  'reic-wesaac-code:guardrail': {
+    className: 'ConstraintValidator',
+    attributes: 'offlineMock: bool',
+    method: 'verify() → ValidPlan',
+  },
+  'reic-wesaac-code:evals': {
+    className: 'LangSmithEvaluator',
+    attributes: 'runs: TelemetryLog',
+    method: 'export() → ReportOut',
+  },
+};
+
+const FINAL_OUTPUTS: Record<string, { pt: string; en: string }> = {
+  'agentic-triage': {
+    pt: 'Retorna a classificação clínica do paciente, agendamento confirmado no PostgreSQL sem conflitos ou encaminhamento para revisão médica.',
+    en: 'Returns patient clinical triage classification, conflict-free PostgreSQL booking, or escalation for medical review.',
+  },
+  'finance-bot': {
+    pt: 'Retorna no Telegram o lançamento categorizado, saldo atualizado com cálculo exato e resumo contextual das despesas.',
+    en: 'Returns categorized expense confirmation in Telegram, exact updated balance, and contextual spending summary.',
+  },
+  'task-agent': {
+    pt: 'Retorna o plano ou tarefa executada com saída tipada (Pydantic), registrada no PostgreSQL com histórico auditável.',
+    en: 'Returns the executed plan or task with typed Pydantic output, persisted in PostgreSQL with an auditable trail.',
+  },
+  'reic-wesaac-code': {
+    pt: 'Retorna a alocação otimizada da sprint respeitando 100% das restrições, além de relatórios de métricas em JSON, Markdown, CSV e LaTeX.',
+    en: 'Returns optimized sprint allocation respecting 100% of constraints, plus metric reports in JSON, Markdown, CSV, and LaTeX.',
+  },
+};
+
+const ChevronDownIcon = ({ open }: { open: boolean }) => (
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width="15"
+    height="15"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2.2"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    className={`shrink-0 transition-transform duration-200 ${open ? 'rotate-180 text-[var(--accent)]' : 'text-[var(--text-muted)]'}`}
+  >
+    <polyline points="6 9 12 15 18 9" />
   </svg>
 );
 
-const ShieldAlertIcon = () => (
-  <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-    <line x1="12" y1="8" x2="12" y2="12" />
-    <line x1="12" y1="16" x2="12.01" y2="16" />
+const CheckCircleIcon = () => (
+  <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" className="shrink-0">
+    <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+    <polyline points="22 4 12 14.01 9 11.01" />
   </svg>
 );
 
 export const ArchitectureDiagram = ({ project, language }: ArchitectureDiagramProps) => {
-  const [scenario, setScenario] = useState<'nominal' | 'defense'>('nominal');
-  const [selectedNodeId, setSelectedNodeId] = useState<string>(project.nodes[0]?.id || '');
+  const [openIds, setOpenIds] = useState<Record<string, boolean>>(() => {
+    const firstId = project.nodes[0]?.id;
+    return firstId ? { [firstId]: true } : {};
+  });
 
-  const t = translations[language].pipeline;
-  const isDefense = scenario === 'defense';
-  const selectedNode = project.nodes.find((n) => n.id === selectedNodeId) || project.nodes[0];
+  const toggleNode = (id: string) => {
+    setOpenIds((prev) => ({ ...prev, [id]: !prev[id] }));
+  };
 
-  const handleKeyDown = (e: KeyboardEvent<HTMLButtonElement>, currentIndex: number) => {
-    if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
-      e.preventDefault();
-      const nextIndex = (currentIndex + 1) % project.nodes.length;
-      const nextNode = project.nodes[nextIndex];
-      if (nextNode) {
-        setSelectedNodeId(nextNode.id);
-        document.getElementById(`stage-tab-${nextNode.id}`)?.focus();
-      }
-    } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
-      e.preventDefault();
-      const prevIndex = (currentIndex - 1 + project.nodes.length) % project.nodes.length;
-      const prevNode = project.nodes[prevIndex];
-      if (prevNode) {
-        setSelectedNodeId(prevNode.id);
-        document.getElementById(`stage-tab-${prevNode.id}`)?.focus();
-      }
+  const allOpen = project.nodes.every((n) => openIds[n.id]);
+  const toggleAll = () => {
+    if (allOpen) {
+      setOpenIds({});
+    } else {
+      const next: Record<string, boolean> = {};
+      for (const n of project.nodes) next[n.id] = true;
+      setOpenIds(next);
     }
   };
 
+  const finalOutput = FINAL_OUTPUTS[project.id]?.[language] ?? project.solution[language];
+
   return (
-    <section
-      aria-label={`${project.name} Architecture Pipeline`}
-      className="w-full flex flex-col rounded-xl border border-[var(--border)] bg-[var(--surface)] overflow-hidden shadow-[var(--card-shadow)]"
-    >
-      {/* Top Bar: Título da Topologia & Seletor de Cenário */}
-      <div className="flex flex-wrap items-center justify-between gap-3 px-4 sm:px-5 py-3 border-b border-[var(--border)] bg-[var(--surface-inset)] text-xs">
-        <div className="flex flex-wrap items-center gap-3">
-          <span className="font-mono font-bold text-[var(--text-primary)] text-xs uppercase tracking-wider">
-            {language === 'pt' ? 'Topologia do Pipeline' : 'Pipeline Topology'}
-          </span>
-
-          <div
-            className="inline-flex rounded-lg border border-[var(--border)] p-0.5 bg-[var(--surface)] relative"
-            role="tablist"
-            aria-label={language === 'pt' ? 'Alternador de Cenário de Arquitetura' : 'Architecture Scenario Toggle'}
-          >
-            <button
-              type="button"
-              role="tab"
-              aria-selected={!isDefense}
-              tabIndex={0}
-              onClick={() => setScenario('nominal')}
-              className={`relative z-10 px-3 py-1.5 rounded-md font-mono text-xs transition-colors duration-200 cursor-pointer ${
-                !isDefense
-                  ? 'text-white font-semibold'
-                  : 'text-[var(--text-muted)] hover:text-[var(--text-primary)]'
-              }`}
-            >
-              {!isDefense && (
-                <motion.div
-                  layoutId="activeScenarioPill"
-                  className="absolute inset-0 rounded-md bg-[var(--accent)] shadow-sm -z-10"
-                  transition={{ type: 'spring', stiffness: 450, damping: 32 }}
-                />
-              )}
-              {t.nominal}
-            </button>
-            <button
-              type="button"
-              role="tab"
-              aria-selected={isDefense}
-              tabIndex={0}
-              onClick={() => setScenario('defense')}
-              className={`relative z-10 px-3 py-1.5 rounded-md font-mono text-xs transition-colors duration-200 flex items-center gap-1.5 cursor-pointer ${
-                isDefense
-                  ? 'text-white font-semibold'
-                  : 'text-[var(--text-muted)] hover:text-[var(--text-primary)]'
-              }`}
-            >
-              {isDefense && (
-                <motion.div
-                  layoutId="activeScenarioPill"
-                  className="absolute inset-0 rounded-md bg-[var(--state-guardrail)] shadow-sm -z-10"
-                  transition={{ type: 'spring', stiffness: 450, damping: 32 }}
-                />
-              )}
-              <span className="inline-block w-1.5 h-1.5 rounded-full bg-current animate-pulse" />
-              {t.defense}
-            </button>
-          </div>
-        </div>
-
-        {/* Legenda dos Módulos */}
-        <div className="flex items-center gap-3 sm:gap-4 font-mono text-xs text-[var(--text-muted)]">
-          <span className="flex items-center gap-1.5">
-            <span className="w-2 h-2 rounded-full inline-block bg-[var(--state-verified)]" />
-            <span>{t.legend_acid}</span>
-          </span>
-          <span className="flex items-center gap-1.5">
-            <span className="w-2 h-2 rounded-full inline-block bg-[var(--state-guardrail)]" />
-            <span>{t.legend_guardrail}</span>
-          </span>
-        </div>
+    <section aria-label={`${project.name} Pipeline`} className="w-full flex flex-col gap-4">
+      {/* Barra superior com controle de expandir/recolher */}
+      <div className="flex items-center justify-between gap-2">
+        <span className="font-mono text-xs text-[var(--text-muted)]">
+          {language === 'pt'
+            ? `${project.nodes.length} marcos de execução até o retorno`
+            : `${project.nodes.length} execution milestones to output`}
+        </span>
+        <button
+          type="button"
+          onClick={toggleAll}
+          className="font-mono text-xs text-[var(--accent)] hover:underline cursor-pointer"
+        >
+          {allOpen
+            ? (language === 'pt' ? 'Recolher tudo' : 'Collapse all')
+            : (language === 'pt' ? 'Expandir tudo' : 'Expand all')}
+        </button>
       </div>
 
-      {/* Pipeline Semântico de Etapas: Horizontal Fluido no Desktop, Vertical no Mobile */}
-      <div className="p-4 sm:p-5 w-full bg-[var(--surface)]">
+      {/* Timeline Vertical de Marcos do Pipeline */}
+      <div className="relative pl-6 sm:pl-8 flex flex-col gap-4">
+        {/* Linha vertical conectora do pipeline */}
         <div
-          role="tablist"
-          aria-label={language === 'pt' ? 'Etapas Sequenciais do Pipeline' : 'Sequential Pipeline Stages'}
-          className="flex flex-col lg:flex-row lg:items-stretch gap-2.5 lg:gap-2 w-full"
-        >
-          {project.nodes.map((node, index) => {
-            const isSelected = selectedNodeId === node.id;
-            const isNodeDefense = isDefense && Boolean(node.isGuardrail);
-            const isLast = index === project.nodes.length - 1;
-            const stepNumber = String(index + 1).padStart(2, '0');
-            const nextNode = project.nodes[index + 1];
-            const isNextGuardrail = isDefense && Boolean(nextNode?.isGuardrail);
-            const streamDelay = `${index * 0.45}s`;
+          aria-hidden="true"
+          className="absolute left-[11px] sm:left-[15px] top-4 bottom-6 w-[2px] bg-[var(--border-strong)]"
+        />
 
-            return (
+        {project.nodes.map((node, index) => {
+          const isOpen = Boolean(openIds[node.id]);
+          const stepNumber = String(index + 1).padStart(2, '0');
+          const uml = UML_CLASS_SPECS[`${project.id}:${node.id}`] ?? {
+            className: node.label.replace(/\s+/g, ''),
+            attributes: `role: ${node.id}`,
+            method: 'process() → Output',
+          };
+
+          return (
+            <div key={node.id} className="relative">
+              {/* Marcador numérico na linha do pipeline */}
               <div
-                key={node.id}
-                className="flex flex-col lg:flex-row items-center flex-1 min-w-0"
+                aria-hidden="true"
+                className={`absolute -left-6 sm:-left-8 top-4 w-6 h-6 sm:w-8 sm:h-8 rounded-sm border-[1.5px] flex items-center justify-center font-mono text-[10px] sm:text-xs font-bold transition-colors duration-200 ${
+                  isOpen
+                    ? 'bg-[var(--accent)] text-[#09090b] border-[var(--accent)] shadow-[2px_2px_0px_var(--border-strong)]'
+                    : 'bg-[var(--surface)] text-[var(--accent)] border-[var(--border-strong)]'
+                }`}
               >
-                {/* Card Interativo da Etapa */}
+                {stepNumber}
+              </div>
+
+              {/* Card do Marco com Dropdown */}
+              <div
+                className={`rounded-sm border-[1.5px] bg-[var(--surface)] transition-all duration-150 ${
+                  isOpen
+                    ? 'border-[var(--accent)] shadow-[4px_4px_0px_var(--accent)]'
+                    : 'border-[var(--border-strong)] shadow-[3px_3px_0px_var(--border)] hover:border-[var(--accent)]'
+                }`}
+              >
                 <button
                   type="button"
-                  role="tab"
-                  id={`stage-tab-${node.id}`}
-                  aria-controls={`stage-panel-${node.id}`}
-                  aria-selected={isSelected}
-                  tabIndex={0}
-                  onClick={() => setSelectedNodeId(node.id)}
-                  onKeyDown={(e) => handleKeyDown(e, index)}
-                  className={`w-full text-left p-3.5 sm:p-4 rounded-xl border flex flex-col justify-between gap-3 cursor-pointer min-h-[120px] ${styles.nodeCard} ${
-                    isSelected
-                      ? `border-[var(--accent)] bg-[var(--surface-inset)] ring-2 ring-[var(--accent)]/30 ${styles.nodeSelected}`
-                      : isNodeDefense
-                      ? 'border-[var(--state-guardrail)] bg-[oklch(64%_0.18_25_/_0.08)] shadow-sm hover:border-[var(--state-guardrail)]'
-                      : 'border-[var(--border)] bg-[var(--surface)] hover:border-[var(--accent)] hover:bg-[var(--surface-inset)]'
-                  }`}
+                  aria-expanded={isOpen}
+                  aria-controls={`milestone-body-${node.id}`}
+                  onClick={() => toggleNode(node.id)}
+                  className="w-full text-left px-4 py-3.5 flex items-center justify-between gap-4 cursor-pointer"
                 >
-                  {/* Topo do Card: Número da Etapa + Indicador */}
-                  <div className="flex items-center justify-between w-full">
-                    <span className="font-mono text-xs font-bold text-[var(--accent)] uppercase tracking-wider bg-[var(--surface)] px-2 py-0.5 rounded border border-[var(--border)]">
-                      {stepNumber}
+                  <div className="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-3 min-w-0">
+                    <span className="font-mono text-sm font-bold text-[var(--text-primary)]">
+                      {uml.className}
                     </span>
-
-                    <span className="flex items-center gap-1.5">
-                      {isNodeDefense ? (
-                        <span className="inline-flex items-center gap-1 text-xs font-mono font-bold px-2 py-0.5 rounded bg-[oklch(64%_0.18_25_/_0.15)] text-[var(--state-guardrail)] border border-[var(--state-guardrail)]/40">
-                          <span className="w-1.5 h-1.5 rounded-full bg-[var(--state-guardrail)] animate-pulse" />
-                          <span>GUARD</span>
-                        </span>
-                      ) : (
-                        <span className={styles.activeIndicatorContainer}>
-                          {isSelected && <span className={styles.activeIndicatorRing} />}
-                          <span
-                            className={`w-2 h-2 rounded-full transition-colors duration-200 ${
-                              isSelected
-                                ? 'bg-[var(--accent)] shadow-[0_0_8px_var(--accent)]'
-                                : 'bg-[var(--state-verified)]'
-                            }`}
-                          />
-                        </span>
-                      )}
-                    </span>
-                  </div>
-
-                  {/* Nome Completo do Componente + Função */}
-                  <div className="flex flex-col gap-1 w-full">
-                    <h3 className="font-mono text-sm font-bold text-[var(--text-primary)] leading-snug break-words">
-                      {node.label}
-                    </h3>
-                    <p className="font-mono text-xs sm:text-[12.5px] text-[var(--text-muted)] leading-tight">
+                    <span className="font-mono text-xs text-[var(--text-muted)]">
                       {node.role[language]}
-                    </p>
+                    </span>
+                    <span className="hidden md:inline-block font-mono text-[11px] text-[var(--accent)] bg-[var(--surface-inset)] px-2 py-0.5 rounded-sm border border-[var(--border)]">
+                      {uml.method}
+                    </span>
                   </div>
+
+                  <ChevronDownIcon open={isOpen} />
                 </button>
 
-                {/* Conector Fluido com Pulso de Dados (Desktop Horizontal / Mobile Vertical) */}
-                {!isLast && (
-                  <div
-                    aria-hidden="true"
-                    className="flex lg:flex-row items-center justify-center my-1.5 lg:my-0 lg:px-2 shrink-0 select-none pointer-events-none"
-                  >
-                    {/* Desktop (Horizontal) */}
-                    <div className={styles.connectorDesktop}>
-                      <svg
-                        width="32"
-                        height="16"
-                        viewBox="0 0 32 16"
-                        fill="none"
-                        xmlns="http://www.w3.org/2000/svg"
-                        className="shrink-0"
-                      >
-                        <line
-                          x1="2"
-                          y1="8"
-                          x2="24"
-                          y2="8"
-                          stroke="var(--border-strong)"
-                          strokeWidth="1.5"
-                          strokeLinecap="round"
-                          className={isNextGuardrail ? styles.defenseStreamLine : ''}
-                        />
-                        <polyline
-                          points="21,4 27,8 21,12"
-                          stroke={isNextGuardrail ? 'var(--state-guardrail)' : 'currentColor'}
-                          strokeWidth="1.5"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          className={isNextGuardrail ? '' : 'text-[var(--text-muted)]'}
-                        />
-                      </svg>
-                      <div
-                        className={`${styles.streamDotHorizontal} ${
-                          isNextGuardrail ? styles.defenseStreamDot : ''
-                        }`}
-                        style={{ animationDelay: streamDelay }}
-                      />
-                    </div>
-
-                    {/* Mobile (Vertical) */}
-                    <div className={styles.connectorMobile}>
-                      <svg
-                        width="16"
-                        height="28"
-                        viewBox="0 0 16 28"
-                        fill="none"
-                        xmlns="http://www.w3.org/2000/svg"
-                        className="shrink-0"
-                      >
-                        <line
-                          x1="8"
-                          y1="2"
-                          x2="8"
-                          y2="20"
-                          stroke="var(--border-strong)"
-                          strokeWidth="1.5"
-                          strokeLinecap="round"
-                          className={isNextGuardrail ? styles.defenseStreamLine : ''}
-                        />
-                        <polyline
-                          points="4,17 8,23 12,17"
-                          stroke={isNextGuardrail ? 'var(--state-guardrail)' : 'currentColor'}
-                          strokeWidth="1.5"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          className={isNextGuardrail ? '' : 'text-[var(--text-muted)]'}
-                        />
-                      </svg>
-                      <div
-                        className={`${styles.streamDotVertical} ${
-                          isNextGuardrail ? styles.defenseStreamDot : ''
-                        }`}
-                        style={{ animationDelay: streamDelay }}
-                      />
-                    </div>
-                  </div>
-                )}
-              </div>
-            );
-          })}
-        </div>
-      </div>
-
-      {/* Painel de Inspeção Textual Direta e Limpa com Transição Cross-Fade */}
-      <div
-        role="tabpanel"
-        id={`stage-panel-${selectedNode.id}`}
-        aria-labelledby={`stage-tab-${selectedNode.id}`}
-        className="px-4 sm:px-6 py-4 border-t border-[var(--border)] bg-[var(--surface-inset)] overflow-hidden"
-      >
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={`${selectedNode.id}-${scenario}`}
-            initial={{ opacity: 0, y: 6 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -6 }}
-            transition={{ duration: 0.15, ease: [0.16, 1, 0.3, 1] }}
-            className="flex flex-col gap-3.5 w-full"
-          >
-            <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
-              <div className="flex items-center gap-3">
-                <div
-                  className="p-1.5 rounded-lg border shrink-0 transition-colors duration-200"
-                  style={{
-                    borderColor: isDefense && selectedNode.isGuardrail ? 'var(--state-guardrail)' : 'var(--accent)',
-                    backgroundColor: isDefense && selectedNode.isGuardrail ? 'oklch(64% 0.18 25 / 0.12)' : 'oklch(68% 0.18 250 / 0.12)',
-                    color: isDefense && selectedNode.isGuardrail ? 'var(--state-guardrail)' : 'var(--accent)'
-                  }}
-                >
-                  {isDefense && selectedNode.isGuardrail ? <ShieldAlertIcon /> : <ShieldCheckIcon />}
-                </div>
-
-                <div className="flex flex-wrap items-center gap-2">
-                  <span className="font-mono text-sm sm:text-base font-bold text-[var(--text-primary)]">
-                    {selectedNode.label}
-                  </span>
-                  <span className="text-xs font-mono px-2 py-0.5 rounded bg-[var(--surface)] text-[var(--accent)] border border-[var(--border)] font-semibold">
-                    {selectedNode.role[language]}
-                  </span>
-                  {selectedNode.isGuardrail && (
-                    <span className="text-xs font-mono px-2 py-0.5 rounded bg-[oklch(64%_0.18_25_/_0.15)] text-[var(--state-guardrail)] border border-[var(--state-guardrail)] font-semibold">
-                      {t.defense_module}
-                    </span>
+                <AnimatePresence initial={false}>
+                  {isOpen && (
+                    <motion.div
+                      id={`milestone-body-${node.id}`}
+                      initial={{ height: 0, opacity: 0 }}
+                      animate={{ height: 'auto', opacity: 1 }}
+                      exit={{ height: 0, opacity: 0 }}
+                      transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+                      className="overflow-hidden"
+                    >
+                      <div className="px-4 pb-4 pt-3 border-t border-[var(--border)] flex flex-col gap-2.5 bg-[var(--surface-inset)]/40">
+                        <p className="text-sm text-[var(--text-secondary)] leading-relaxed">
+                          {node.detail[language]}
+                        </p>
+                        <div className="flex flex-wrap gap-3 font-mono text-[11.5px]">
+                          <span className="text-[var(--text-muted)]">
+                            - {uml.attributes}
+                          </span>
+                          <span className="text-[var(--accent)]">
+                            + {uml.method}
+                          </span>
+                        </div>
+                      </div>
+                    </motion.div>
                   )}
-                </div>
+                </AnimatePresence>
               </div>
-
-              <span className="text-xs font-mono text-[var(--text-muted)] shrink-0">
-                {t.inspect_hint}
-              </span>
             </div>
+          );
+        })}
 
-            {/* Explicação Textual Direta do Nó Selecionado */}
-            <p className="text-sm sm:text-[14.5px] text-[var(--text-secondary)] leading-relaxed text-left max-w-4xl">
-              {selectedNode.detail[language]}
+        {/* Marco Final: Retorno do Projeto */}
+        <div className="relative">
+          <div
+            aria-hidden="true"
+            className="absolute -left-6 sm:-left-8 top-4 w-6 h-6 sm:w-8 sm:h-8 rounded-sm border-[1.5px] border-[var(--state-verified)] bg-[var(--state-verified)] text-[#09090b] flex items-center justify-center shadow-[2px_2px_0px_var(--border-strong)]"
+          >
+            <CheckCircleIcon />
+          </div>
+
+          <div className="rounded-sm border-[1.5px] border-[var(--state-verified)] bg-[var(--surface)] px-4 py-4 shadow-[4px_4px_0px_var(--state-verified)] flex flex-col gap-1.5">
+            <span className="font-mono text-xs font-bold uppercase tracking-wider text-[var(--state-verified)]">
+              {language === 'pt' ? 'Retorno Final' : 'Final Output'}
+            </span>
+            <p className="text-sm text-[var(--text-primary)] leading-relaxed">
+              {finalOutput}
             </p>
-
-            {/* Protocolo e Garantia Técnica */}
-            <div className="pt-2 border-t border-[var(--border)] flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-[var(--text-muted)]">
-              <div>
-                <span className="font-semibold text-[var(--text-secondary)]">{t.protocol}:</span>{' '}
-                <span>
-                  {selectedNode.isGuardrail
-                    ? (language === 'pt' ? 'Isolamento de Processo & Integridade Transacional' : 'Process Isolation & Transactional Integrity')
-                    : (language === 'pt' ? 'Comunicação Assíncrona & Roteamento Determinístico' : 'Async Communication & Deterministic Routing')}
-                </span>
-              </div>
-              {isDefense && selectedNode.isGuardrail && (
-                <span className="text-[var(--state-guardrail)] font-semibold flex items-center gap-1.5">
-                  <span className="w-1.5 h-1.5 rounded-full bg-current animate-pulse" />
-                  <span>{language === 'pt' ? 'Mecanismo de Defesa Ativo' : 'Active Defense Mechanism'}</span>
-                </span>
-              )}
-            </div>
-          </motion.div>
-        </AnimatePresence>
+          </div>
+        </div>
       </div>
     </section>
   );

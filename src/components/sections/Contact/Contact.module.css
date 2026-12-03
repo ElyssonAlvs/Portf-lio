@@ -3,6 +3,11 @@
   flex-direction: column;
   gap: 16px;
   width: 100%;
+  padding: 24px;
+  background: var(--surface);
+  border: 1.5px solid var(--border-strong);
+  border-radius: 4px;
+  box-shadow: 4px 4px 0px var(--border);
 }
 
 .description {

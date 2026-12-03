@@ -10,6 +10,21 @@ export interface PublicationItem {
 
 export const publications: PublicationItem[] = [
   {
+    title: "Gestão por Setores e Extensão no Workshop de Tecnologia da Informação do Sertão Central 2026: Cibersegurança na Era da Inteligência Artificial",
+    venue: { pt: "Encontros Universitários UFC 2026", en: "UFC University Meetings 2026" },
+    venueFullName: {
+      pt: "XVI Edição dos Encontros Universitários da UFC — Campus de Quixadá (PET-SI) · Nov. 2026",
+      en: "16th Edition of UFC University Meetings — Quixadá Campus (PET-SI) · Nov. 2026"
+    },
+    award: { pt: "1º Lugar — Best Paper (Categoria PET)", en: "1st Place — Best Paper (PET Category)" },
+    url: null,
+    type: "conference",
+    abstract: {
+      pt: "Gestão por setores colaborativos e extensão universitária no WTISC 2026 (UFC – Campus Quixadá), premiado em 1º lugar como Best Paper na categoria PET (PET-SI UFC Quixadá).",
+      en: "Collaborative sector-based management and university outreach at WTISC 2026 (UFC – Quixadá Campus), awarded 1st Place Best Paper in the PET category (PET-SI UFC Quixadá)."
+    }
+  },
+  {
     title: "Agile Methodology and AI in Multi-Agent Systems: An agent for planning and executing sprints",
     venue: "WESAAC 2025",
     venueFullName: { pt: "Workshop-Escola de Sistemas de Agentes, seus Ambientes e Aplicações — SBBD & BRACIS 2025", en: "Workshop-School of Agent Systems, their Environments and Applications — SBBD & BRACIS 2025" },

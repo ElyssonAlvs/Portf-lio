@@ -1,3 +1,5 @@
+import { useEffect, useRef } from 'react';
+import gsap from 'gsap';
 import { useLanguage } from '../../../contexts/LanguageContext';
 import { translations } from '../../../i18n/translations';
 import { AnimatedSection } from '../../ui/AnimatedSection/AnimatedSection';
@@ -46,21 +48,29 @@ const DownloadIcon = () => (
   </svg>
 );
 
-const BotIcon = () => (
-  <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="shrink-0">
-    <path d="M12 8V4H8" />
-    <rect width="16" height="12" x="4" y="8" rx="2" />
-    <path d="M2 14h2" />
-    <path d="M20 14h2" />
-    <path d="M15 13v2" />
-    <path d="M9 13v2" />
-  </svg>
-);
-
 export const Hero = ({ setActiveTab }: HeroProps) => {
   const { language } = useLanguage();
   const tHero = translations[language].hero;
   const tAbout = translations[language].about;
+  const heroRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced || !heroRef.current) return;
+
+    const ctx = gsap.context(() => {
+      gsap.from('.hero-stagger', {
+        y: 18,
+        opacity: 0,
+        duration: 0.55,
+        stagger: 0.07,
+        ease: 'power3.out',
+        clearProps: 'transform'
+      });
+    }, heroRef);
+
+    return () => ctx.revert();
+  }, []);
 
   const scrollToSection = (id: string) => {
     const element = document.getElementById(id);
@@ -74,82 +84,51 @@ export const Hero = ({ setActiveTab }: HeroProps) => {
 
   return (
     <AnimatedSection id="hero" className="w-full">
-      <div className="pt-2 sm:pt-4 pb-2">
+      <div ref={heroRef} className="pt-4 sm:pt-6 pb-4">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-          {/* Coluna Esquerda: Apresentação & Credenciais */}
-          <div className="lg:col-span-8 flex flex-col justify-center text-left">
+          {/* Coluna Esquerda: Neo-Brutalism Técnico */}
+          <div className="lg:col-span-7 flex flex-col justify-center text-left">
             {/* Indicador sutil de status */}
-            <div className="font-mono text-xs text-[var(--accent)] font-semibold flex items-center gap-2 mb-3">
+            <div className="hero-stagger font-mono text-xs text-[var(--accent)] font-semibold inline-flex items-center gap-2 mb-3 px-2.5 py-1 border border-[var(--border-strong)] bg-[var(--surface)] rounded-sm w-fit shadow-[3px_3px_0px_var(--border)]">
               <span className="w-2 h-2 rounded-full bg-[var(--state-verified)] inline-block animate-pulse shrink-0" />
               <span>
                 {language === 'pt'
-                  ? 'Quixadá / Fortaleza · CE · Disponível para projetos'
-                  : 'Quixadá / Fortaleza, CE · Available for projects'}
+                  ? 'Disponível para projetos'
+                  : 'Available for projects'}
               </span>
             </div>
 
             {/* Nome */}
-            <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-[var(--text-primary)] font-display mb-1.5">
+            <h1 className="hero-stagger text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-[var(--text-primary)] font-display mb-2">
               Elysson Alves
             </h1>
 
             {/* Cargo */}
-            <p className="text-base sm:text-lg font-semibold text-[var(--text-secondary)] mb-2.5">
+            <p className="hero-stagger text-base sm:text-lg font-semibold text-[var(--text-secondary)] mb-4">
               {tHero.role}
             </p>
 
-            {/* Credencial em linha limpa */}
-            <div className="text-xs font-mono text-[var(--text-muted)] mb-3 flex items-center gap-2 flex-wrap">
-              <span>
-                {language === 'pt'
-                  ? 'Dev Backend · UFC · Bacharel em SI'
-                  : 'Backend Dev · UFC · B.S. in Info Systems'}
-              </span>
-            </div>
-
             {/* Bio editorial fluida */}
-            <p className="text-sm sm:text-base text-[var(--text-secondary)] leading-relaxed max-w-[62ch] mb-4">
+            <p className="hero-stagger text-sm sm:text-[15px] text-[var(--text-secondary)] leading-relaxed max-w-[66ch] mb-6">
               {tAbout.bio}
             </p>
 
-            {/* Stack técnica em mono */}
-            <p className="text-xs font-mono text-[var(--accent)] mb-6">
-              &gt; Python · FastAPI · LangGraph · FastMCP · PostgreSQL · Docker · Java
-            </p>
-
-            {/* Ações */}
-            <div className="flex flex-wrap items-center gap-2 sm:gap-2.5">
+            {/* Ações Neo-Brutalistas */}
+            <div className="hero-stagger flex flex-wrap items-center gap-3">
               <Button
                 onClick={() => scrollToSection('projects')}
                 size="sm"
-                className="h-9 px-4 rounded-md font-mono text-xs font-bold transition-colors shadow-none whitespace-nowrap bg-[#09090b] text-[#ffffff] hover:bg-[#27272a] dark:bg-[#ffffff] dark:text-[#09090b] dark:hover:bg-[#f4f4f5] gap-1.5"
+                className="h-9 px-4 rounded-sm font-mono text-xs font-bold transition-all duration-150 hover:-translate-x-0.5 hover:-translate-y-0.5 shadow-[3px_3px_0px_var(--accent)] hover:shadow-[5px_5px_0px_var(--accent)] whitespace-nowrap bg-[#09090b] text-[#ffffff] hover:bg-[#18181b] dark:bg-[#ffffff] dark:text-[#09090b] dark:hover:bg-[#f4f4f5] border border-[var(--border-strong)] gap-1.5 cursor-pointer"
               >
                 <span>{tHero.cta_projects}</span>
                 <ArrowDownIcon />
               </Button>
 
               <Button
-                type="button"
-                onClick={() => {
-                  window.dispatchEvent(new CustomEvent('open-ai-chat'));
-                }}
-                variant="outline"
-                size="sm"
-                className="h-9 px-3 rounded-md font-mono text-xs border border-[var(--border)] text-[var(--text-primary)] hover:border-[var(--accent)] transition-colors whitespace-nowrap gap-1.5"
-              >
-                <span className="relative flex h-2 w-2 shrink-0">
-                  <span className="animate-ping motion-reduce:animate-none absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-                  <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
-                </span>
-                <BotIcon />
-                <span>{tHero.cta_ai || (language === 'pt' ? 'Perguntar à IA' : 'Ask AI')}</span>
-              </Button>
-
-              <Button
                 asChild
                 variant="outline"
                 size="sm"
-                className="h-9 px-3 rounded-md font-mono text-xs border border-[var(--border)] text-[var(--text-primary)] hover:border-[var(--accent)] transition-colors whitespace-nowrap gap-1.5"
+                className="h-9 px-3 rounded-sm font-mono text-xs border-[1.5px] border-[var(--border-strong)] bg-[var(--surface)] text-[var(--text-primary)] shadow-[3px_3px_0px_var(--border)] hover:border-[var(--accent)] hover:shadow-[5px_5px_0px_var(--accent)] hover:-translate-x-0.5 hover:-translate-y-0.5 transition-all duration-150 whitespace-nowrap gap-1.5"
               >
                 <a href="https://github.com/ElyssonAlvs" target="_blank" rel="noreferrer">
                   <GitHubIcon />
@@ -162,7 +141,7 @@ export const Hero = ({ setActiveTab }: HeroProps) => {
                 asChild
                 variant="outline"
                 size="sm"
-                className="h-9 px-3 rounded-md font-mono text-xs border border-[var(--border)] text-[var(--text-primary)] hover:border-[var(--accent)] transition-colors whitespace-nowrap gap-1.5"
+                className="h-9 px-3 rounded-sm font-mono text-xs border-[1.5px] border-[var(--border-strong)] bg-[var(--surface)] text-[var(--text-primary)] shadow-[3px_3px_0px_var(--border)] hover:border-[var(--accent)] hover:shadow-[5px_5px_0px_var(--accent)] hover:-translate-x-0.5 hover:-translate-y-0.5 transition-all duration-150 whitespace-nowrap gap-1.5"
               >
                 <a href="https://linkedin.com/in/elysson-alves" target="_blank" rel="noreferrer">
                   <LinkedInIcon />
@@ -175,7 +154,7 @@ export const Hero = ({ setActiveTab }: HeroProps) => {
                 asChild
                 variant="outline"
                 size="sm"
-                className="h-9 px-3 rounded-md font-mono text-xs border border-[var(--border)] text-[var(--text-primary)] hover:border-[var(--accent)] transition-colors whitespace-nowrap gap-1.5"
+                className="h-9 px-3 rounded-sm font-mono text-xs border-[1.5px] border-[var(--border-strong)] bg-[var(--surface)] text-[var(--text-primary)] shadow-[3px_3px_0px_var(--border)] hover:border-[var(--accent)] hover:shadow-[5px_5px_0px_var(--accent)] hover:-translate-x-0.5 hover:-translate-y-0.5 transition-all duration-150 whitespace-nowrap gap-1.5"
               >
                 <a href={cvFile} download="Elysson_Alves_CV.pdf">
                   <DownloadIcon />
@@ -185,13 +164,15 @@ export const Hero = ({ setActiveTab }: HeroProps) => {
             </div>
           </div>
 
-          {/* Coluna Direita: Foto em Destaque Nobre */}
-          <div className="lg:col-span-4 flex justify-center lg:justify-end">
-            <img
-              src={elyssonImg}
-              alt="Elysson Alves"
-              className="w-56 h-56 sm:w-64 sm:h-64 rounded-2xl object-cover border-2 border-[var(--border)] hover:border-[var(--accent)] transition-colors duration-200"
-            />
+          {/* Coluna Direita: Foto em Moldura Neo-Brutalista */}
+          <div className="hero-stagger lg:col-span-5 flex justify-center lg:justify-end">
+            <div className="relative group">
+              <img
+                src={elyssonImg}
+                alt="Elysson Alves"
+                className="relative w-60 h-60 sm:w-72 sm:h-72 lg:w-[290px] lg:h-[290px] rounded-sm object-cover border-2 border-[var(--border-strong)] shadow-[6px_6px_0px_var(--accent)] group-hover:-translate-x-1 group-hover:-translate-y-1 group-hover:shadow-[9px_9px_0px_var(--accent)] transition-all duration-200"
+              />
+            </div>
           </div>
         </div>
       </div>

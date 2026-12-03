@@ -100,7 +100,6 @@
 .metricValue {
   font-family: var(--font-mono);
   font-size: 13px;
-  font-bold: 700;
   font-weight: 700;
   color: var(--accent);
 }

@@ -469,78 +469,100 @@
       "url": "https://github.com/ElyssonAlvs/TaskAgentV2"
     },
     {
-      "id": "stock-fastapi",
-      "name": "Stock_FASTAPI",
+      "id": "reic-wesaac-code",
+      "name": "REIC_WESAAC_code",
       "category": {
-        "pt": "API REST de Alta Concorrência",
-        "en": "High-Concurrency REST API"
+        "pt": "Sistema Multiagente & LLMOps",
+        "en": "Multi-Agent System & LLMOps"
       },
       "subtitle": {
-        "pt": "API RESTful de Alta Concorrência & Integridade ACID",
-        "en": "High-Concurrency RESTful API & ACID Integrity"
+        "pt": "Sistema Multiagente (BDI) para Planejamento de Sprints no Scrum",
+        "en": "Multi-Agent System (BDI) for Scrum Sprint Planning"
       },
       "problem": {
-        "pt": "Concorrência em estoque, rastreabilidade de schema e senhas vulneráveis.",
-        "en": "Inventory concurrency race conditions, schema drift, and vulnerable passwords."
+        "pt": "Dependência de modelos pagos sem fallback determinístico, prompts acoplados ao código e ausência de rastreabilidade experimental em planejamento ágil.",
+        "en": "Reliance on paid LLMs without deterministic fallback, code-coupled prompts, and lack of experimental traceability in agile planning."
       },
       "solution": {
-        "pt": "PostgreSQL 16 com controle transacional ACID, versionamento com Alembic, Argon2-CFFI e operações em lote.",
-        "en": "PostgreSQL 16 with ACID transactional control, Alembic versioning, Argon2-CFFI, and batch operations."
+        "pt": "Arquitetura LLMOps em 4 camadas (código, prompts YAML, dados Pydantic e rubricas) com grafo LangGraph, telemetria LangSmith (212+ runs), modo offline determinístico e auditoria de segurança.",
+        "en": "4-layer LLMOps architecture (code, YAML prompts, Pydantic data, and eval rubrics) with LangGraph state machine, LangSmith telemetry (212+ runs), deterministic offline fallback, and security audit."
       },
       "description": {
-        "pt": "API RESTful de gestão de estoque desenhada para alta concorrência e integridade transacional ACID. Controle de migrações com Alembic, autenticação stateless JWT com hashing Argon2-CFFI, endpoints para operações em lote (bulk) e Docker Compose.",
-        "en": "RESTful inventory management API engineered for high concurrency and ACID transactional integrity. Schema migration control with Alembic, stateless JWT authentication with Argon2-CFFI hashing, bulk operation endpoints, and Docker Compose."
+        "pt": "Sistema Multiagente em Python (LangGraph, LangChain, LangSmith) para automação e otimização do planejamento de sprints no Scrum — materialização experimental dos artigos Top 3 WESAAC 2025 e REIC 2026. Organizado em 4 camadas LLMOps com validação Pydantic, telemetria empírica multi-modelo, fallback offline determinístico (--offline-mock) e 343 testes automatizados.",
+        "en": "Python Multi-Agent System (LangGraph, LangChain, LangSmith) for automating and optimizing Scrum sprint planning — experimental implementation of Top 3 WESAAC 2025 and REIC 2026 papers. Structured in 4 LLMOps layers with Pydantic validation, multi-model empirical telemetry, deterministic offline fallback (--offline-mock), and 343 automated tests."
       },
       "metrics": [
         {
           "label": {
-            "pt": "Integridade Transacional",
-            "en": "Transactional Integrity"
+            "pt": "Suíte de Testes",
+            "en": "Test Suite"
           },
-          "value": "100% ACID Concorrente"
+          "value": "343 testes (pytest)"
         },
         {
           "label": {
-            "pt": "Versionamento de Schema",
-            "en": "Schema Versioning"
+            "pt": "Telemetria Empírica",
+            "en": "Empirical Telemetry"
           },
-          "value": "Alembic Migrations"
+          "value": "LangSmith (212+ runs)"
         },
         {
           "label": {
-            "pt": "Segurança de Credenciais",
-            "en": "Credential Security"
+            "pt": "Modo Offline",
+            "en": "Offline Mode"
           },
-          "value": "Argon2-CFFI (OWASP)"
+          "value": "100% Hard Constraints"
         }
       ],
       "tags": [
         "Python",
-        "FastAPI",
-        "PostgreSQL",
-        "Alembic",
-        "Docker",
-        "Argon2",
-        "JWT"
+        "LangGraph",
+        "LangChain",
+        "LangSmith",
+        "Pydantic",
+        "Groq",
+        "Ollama",
+        "pytest"
       ],
       "adr": {
         "decision": {
-          "pt": "Argon2-CFFI + Alembic",
-          "en": "Argon2-CFFI + Alembic"
+          "pt": "Arquitetura LLMOps em 4 Camadas + Fallback Determinístico",
+          "en": "4-Layer LLMOps Architecture + Deterministic Fallback"
         },
         "discarded": {
-          "pt": "Bcrypt legado e sincronização manual de tabelas",
-          "en": "Legacy Bcrypt and manual table synchronization"
+          "pt": "Fluxo acoplado sem versionamento de prompts ou rubricas analíticas",
+          "en": "Coupled workflow without prompt versioning or analytical rubrics"
         },
         "rationale": {
-          "pt": "Resistência comprovada a ataques de força bruta com GPU (OWASP) e histórico auditável de migrations.",
-          "en": "Proven resistance to GPU brute-force attacks (OWASP) and auditable migration history."
+          "pt": "Garante reprodutibilidade científica (WESAAC/REIC), auditoria de custos e latência no LangSmith e execução offline sem perda de restrições.",
+          "en": "Ensures scientific reproducibility (WESAAC/REIC), cost/latency auditing in LangSmith, and offline execution without constraint violations."
         }
       },
-      "url": "https://github.com/ElyssonAlvs/Stock_FASTAPI"
+      "url": "https://github.com/ElyssonAlvs/REIC_WESAAC_code"
     }
   ],
   "publications": [
+    {
+      "title": "Gestão por Setores e Extensão no Workshop de Tecnologia da Informação do Sertão Central 2026: Cibersegurança na Era da Inteligência Artificial",
+      "venue": {
+        "pt": "Encontros Universitários UFC 2026",
+        "en": "UFC University Meetings 2026"
+      },
+      "venueFullName": {
+        "pt": "XVI Edição dos Encontros Universitários da UFC — Campus de Quixadá (PET-SI) · Nov. 2026",
+        "en": "16th Edition of UFC University Meetings — Quixadá Campus (PET-SI) · Nov. 2026"
+      },
+      "award": {
+        "pt": "1º Lugar — Best Paper (Categoria PET)",
+        "en": "1st Place — Best Paper (PET Category)"
+      },
+      "url": null,
+      "type": "conference",
+      "abstract": {
+        "pt": "Gestão por setores colaborativos e extensão universitária no WTISC 2026 (UFC – Campus Quixadá), premiado em 1º lugar como Best Paper na categoria PET (PET-SI UFC Quixadá).",
+        "en": "Collaborative sector-based management and university outreach at WTISC 2026 (UFC – Quixadá Campus), awarded 1st Place Best Paper in the PET category (PET-SI UFC Quixadá)."
+      }
+    },
     {
       "title": "Agile Methodology and AI in Multi-Agent Systems: An agent for planning and executing sprints",
       "venue": "WESAAC 2025",
@@ -646,30 +668,30 @@
   ],
   "githubRepositories": [
     {
-      "name": "Portf-lio",
-      "html_url": "https://github.com/ElyssonAlvs/Portf-lio",
-      "description": "Site destinado a colocar meus projetos e portfólio de conquistas acadêmica e profissionais",
-      "language": "TypeScript",
+      "name": "audio-prompt-engine",
+      "html_url": "https://github.com/ElyssonAlvs/audio-prompt-engine",
+      "description": "Compilador Speech-to-Structured-Prompt em Python (FastAPI) e Whisper INT8 local (CPU) que transcreve voz e gera prompts estruturados para LLMs.",
+      "language": "Python",
       "stargazers_count": 0,
-      "updated_at": "2026-11-07T20:50:38Z",
+      "updated_at": "2026-12-02T21:48:00Z",
       "topics": []
     },
     {
       "name": "REIC_WESAAC_code",
       "html_url": "https://github.com/ElyssonAlvs/REIC_WESAAC_code",
-      "description": "",
+      "description": "Sistema Multiagente em Python (LangGraph, LangChain, LangSmith) para automação de planejamento de sprints no Scrum — Top 3 WESAAC 2025 & REIC 2026.",
       "language": "Python",
       "stargazers_count": 0,
-      "updated_at": "2026-11-07T02:49:10Z",
+      "updated_at": "2026-12-02T21:47:34Z",
       "topics": []
     },
     {
-      "name": "audio-prompt-engine",
-      "html_url": "https://github.com/ElyssonAlvs/audio-prompt-engine",
-      "description": "",
-      "language": "Python",
+      "name": "Portf-lio",
+      "html_url": "https://github.com/ElyssonAlvs/Portf-lio",
+      "description": "Site destinado a colocar meus projetos e portfólio de conquistas acadêmica e profissionais",
+      "language": "TypeScript",
       "stargazers_count": 0,
-      "updated_at": "2026-11-05T20:24:48Z",
+      "updated_at": "2026-11-07T21:10:14Z",
       "topics": []
     },
     {
@@ -798,5 +820,5 @@
       "topics": []
     }
   ],
-  "generatedAt": "2026-11-07T21:09:08.178Z"
+  "generatedAt": "2026-12-03T21:43:31.862Z"
 }

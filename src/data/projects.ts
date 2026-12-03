@@ -387,113 +387,112 @@ export const projects: Project[] = [
     image: "/projects/TaskAgentV2.png"
   },
   {
-    id: "stock-fastapi",
-    name: "Stock_FASTAPI",
+    id: "reic-wesaac-code",
+    name: "REIC_WESAAC_code",
     category: {
-      pt: "API REST de Alta Concorrência",
-      en: "High-Concurrency REST API"
+      pt: "Sistema Multiagente & LLMOps",
+      en: "Multi-Agent System & LLMOps"
     },
     subtitle: {
-      pt: "API RESTful de Alta Concorrência & Integridade ACID",
-      en: "High-Concurrency RESTful API & ACID Integrity"
+      pt: "Sistema Multiagente (BDI) para Planejamento de Sprints no Scrum",
+      en: "Multi-Agent System (BDI) for Scrum Sprint Planning"
     },
     problem: {
-      pt: "Concorrência em estoque, rastreabilidade de schema e senhas vulneráveis.",
-      en: "Inventory concurrency race conditions, schema drift, and vulnerable passwords."
+      pt: "Dependência de modelos pagos sem fallback determinístico, prompts acoplados ao código e ausência de rastreabilidade experimental em planejamento ágil.",
+      en: "Reliance on paid LLMs without deterministic fallback, code-coupled prompts, and lack of experimental traceability in agile planning."
     },
     solution: {
-      pt: "PostgreSQL 16 com controle transacional ACID, versionamento com Alembic, Argon2-CFFI e operações em lote.",
-      en: "PostgreSQL 16 with ACID transactional control, Alembic versioning, Argon2-CFFI, and batch operations."
+      pt: "Arquitetura LLMOps em 4 camadas (código, prompts YAML, dados Pydantic e rubricas) com grafo LangGraph, telemetria LangSmith (212+ runs), modo offline determinístico e auditoria de segurança.",
+      en: "4-layer LLMOps architecture (code, YAML prompts, Pydantic data, and eval rubrics) with LangGraph state machine, LangSmith telemetry (212+ runs), deterministic offline fallback, and security audit."
     },
     description: {
-      pt: "API RESTful de gestão de estoque desenhada para alta concorrência e integridade transacional ACID. Controle de migrações com Alembic, autenticação stateless JWT com hashing Argon2-CFFI, endpoints para operações em lote (bulk) e Docker Compose.",
-      en: "RESTful inventory management API engineered for high concurrency and ACID transactional integrity. Schema migration control with Alembic, stateless JWT authentication with Argon2-CFFI hashing, bulk operation endpoints, and Docker Compose."
+      pt: "Sistema Multiagente em Python (LangGraph, LangChain, LangSmith) para automação e otimização do planejamento de sprints no Scrum — materialização experimental dos artigos Top 3 WESAAC 2025 e REIC 2026. Organizado em 4 camadas LLMOps com validação Pydantic, telemetria empírica multi-modelo, fallback offline determinístico (--offline-mock) e 343 testes automatizados.",
+      en: "Python Multi-Agent System (LangGraph, LangChain, LangSmith) for automating and optimizing Scrum sprint planning — experimental implementation of Top 3 WESAAC 2025 and REIC 2026 papers. Structured in 4 LLMOps layers with Pydantic validation, multi-model empirical telemetry, deterministic offline fallback (--offline-mock), and 343 automated tests."
     },
     metrics: [
       {
-        label: { pt: "Integridade Transacional", en: "Transactional Integrity" },
-        value: "100% ACID Concorrente"
+        label: { pt: "Suíte de Testes", en: "Test Suite" },
+        value: "343 testes (pytest)"
       },
       {
-        label: { pt: "Versionamento de Schema", en: "Schema Versioning" },
-        value: "Alembic Migrations"
+        label: { pt: "Telemetria Empírica", en: "Empirical Telemetry" },
+        value: "LangSmith (212+ runs)"
       },
       {
-        label: { pt: "Segurança de Credenciais", en: "Credential Security" },
-        value: "Argon2-CFFI (OWASP)"
+        label: { pt: "Modo Offline", en: "Offline Mode" },
+        value: "100% Hard Constraints"
       }
     ],
-    tags: ["Python", "FastAPI", "PostgreSQL", "Alembic", "Docker", "Argon2", "JWT"],
+    tags: ["Python", "LangGraph", "LangChain", "LangSmith", "Pydantic", "Groq", "Ollama", "pytest"],
     nodes: [
       {
-        id: "client",
-        label: "HTTP REST Client",
-        role: { pt: "Aplicações & Sistemas", en: "Consumer Systems" },
+        id: "cli",
+        label: "CLI & Cenários (A/B/C)",
+        role: { pt: "Entrada & Validação Pydantic", en: "Input & Pydantic Validation" },
         detail: {
-          pt: "Requisições HTTP simultâneas de checkout e controle de estoque.",
-          en: "Concurrent checkout and inventory management HTTP requests."
+          pt: "Carrega cenários de backlog, perfis da equipe e parâmetros experimentais validados via Pydantic.",
+          en: "Loads backlog scenarios, team profiles, and experimental parameters validated with Pydantic."
         }
       },
       {
-        id: "auth",
-        label: "JWT Auth + Argon2",
-        role: { pt: "Segurança Criptográfica", en: "Cryptographic Security" },
+        id: "configs",
+        label: "Prompts YAML (BART)",
+        role: { pt: "Configurações Versionadas", en: "Versioned Configurations" },
         detail: {
-          pt: "Tokens stateless JWT e hash de senha Argon2 resistente a ataques por GPU.",
-          en: "Stateless JWT tokens and GPU-resistant Argon2 password hashing."
+          pt: "System prompts isolados por especialista em YAML e hiperparâmetros centralizados em models.yaml.",
+          en: "Specialist system prompts isolated in YAML and hyperparameters centralized in models.yaml."
+        }
+      },
+      {
+        id: "langgraph",
+        label: "LangGraph BDI State",
+        role: { pt: "Orquestrador Multiagente", en: "Multi-Agent Orchestrator" },
+        detail: {
+          pt: "Executa a deliberação BDI entre agentes via Groq Cloud ou Ollama local com rastreamento de estado.",
+          en: "Executes BDI deliberation across agents via Groq Cloud or local Ollama with state tracking."
+        }
+      },
+      {
+        id: "guardrail",
+        label: "Fallback & Pentágono de Defesa",
+        role: { pt: "Guardrail Determinístico", en: "Deterministic Guardrail" },
+        detail: {
+          pt: "Garante 100% das Hard Constraints em modo offline (--offline-mock) e auditoria de segurança sub-segundo.",
+          en: "Enforces 100% of Hard Constraints in offline mode (--offline-mock) and sub-second security audits."
         },
         isGuardrail: true
       },
       {
-        id: "service",
-        label: "Stock Service (Batch)",
-        role: { pt: "Camada de Negócio", en: "Domain Service Layer" },
+        id: "evals",
+        label: "LangSmith & Evals",
+        role: { pt: "Telemetria & Exportação", en: "Telemetry & Export" },
         detail: {
-          pt: "Validações de regras de saldo, operações em lote e soft-delete.",
-          en: "Inventory balance rules, atomic batch inserts, and soft-delete."
-        },
-        isGuardrail: true
-      },
-      {
-        id: "alembic",
-        label: "Alembic Schema Versioning",
-        role: { pt: "Versionamento de Schema", en: "Schema Versioning" },
-        detail: {
-          pt: "Migrações declarativas e auditáveis impedindo drift estrutural.",
-          en: "Declarative, auditable migrations preventing schema drift."
-        }
-      },
-      {
-        id: "postgres",
-        label: "PostgreSQL 16 Engine",
-        role: { pt: "Banco Relacional ACID", en: "ACID Relational Engine" },
-        detail: {
-          pt: "Transações atômicas com locks seletivos para impedir overselling.",
-          en: "Atomic transactions with selective row locks to prevent overselling."
+          pt: "Agrega métricas de latência, tokens e taxa de sucesso contra gabaritos canônicos em JSON, MD, CSV e LaTeX.",
+          en: "Aggregates latency, token, and success-rate metrics against golden datasets in JSON, MD, CSV, and LaTeX."
         },
         isGuardrail: true
       }
     ],
     edges: [
-      { from: "client", to: "auth", label: { pt: "Bearer JWT", en: "Bearer JWT" } },
-      { from: "auth", to: "service", label: { pt: "Requisição Autenticada", en: "Authenticated Request" }, guardrail: true },
-      { from: "service", to: "postgres", label: { pt: "Transação Atômica", en: "Atomic Transaction" }, guardrail: true },
-      { from: "alembic", to: "postgres", label: { pt: "Schema Migrations", en: "Schema Migrations" }, guardrail: true }
+      { from: "cli", to: "configs", label: { pt: "Cenário Validado", en: "Validated Scenario" } },
+      { from: "configs", to: "langgraph", label: { pt: "Prompts & Modelo", en: "Prompts & Model" } },
+      { from: "langgraph", to: "guardrail", label: { pt: "Hard Constraints", en: "Hard Constraints" }, guardrail: true },
+      { from: "guardrail", to: "evals", label: { pt: "Evidência Auditável", en: "Auditable Evidence" }, guardrail: true }
     ],
     adr: {
       decision: {
-        pt: "Argon2-CFFI + Alembic",
-        en: "Argon2-CFFI + Alembic"
+        pt: "Arquitetura LLMOps em 4 Camadas + Fallback Determinístico",
+        en: "4-Layer LLMOps Architecture + Deterministic Fallback"
       },
       discarded: {
-        pt: "Bcrypt legado e sincronização manual de tabelas",
-        en: "Legacy Bcrypt and manual table synchronization"
+        pt: "Fluxo acoplado sem versionamento de prompts ou rubricas analíticas",
+        en: "Coupled workflow without prompt versioning or analytical rubrics"
       },
       rationale: {
-        pt: "Resistência comprovada a ataques de força bruta com GPU (OWASP) e histórico auditável de migrations.",
-        en: "Proven resistance to GPU brute-force attacks (OWASP) and auditable migration history."
+        pt: "Garante reprodutibilidade científica (WESAAC/REIC), auditoria de custos e latência no LangSmith e execução offline sem perda de restrições.",
+        en: "Ensures scientific reproducibility (WESAAC/REIC), cost/latency auditing in LangSmith, and offline execution without constraint violations."
       }
     },
-    url: "https://github.com/ElyssonAlvs/Stock_FASTAPI"
+    url: "https://github.com/ElyssonAlvs/REIC_WESAAC_code"
   }
 ];

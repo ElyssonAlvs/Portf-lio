@@ -45,38 +45,37 @@ export const Experience = () => {
               transition={{ duration: 0.2 }}
               className={styles.list}
             >
-              {experiences.map((exp, index) => {
-                const stackString = exp.tags
-                  ? exp.tags.map((tag) => (typeof tag === 'string' ? tag : tag[language])).join(' · ')
-                  : '';
-
-                return (
-                  <article key={index} className={styles.item}>
+              {experiences.map((exp, index) => (
+                <article key={index} className={styles.item}>
+                  <div className={styles.itemTop}>
                     <div className={styles.period}>
                       {exp.period[language]}
                     </div>
-                    <div className={styles.content}>
-                      <div className={styles.header}>
-                        <h3 className={styles.role}>
-                          {exp.role[language]}
-                        </h3>
-                        <span className="text-xs text-[var(--text-muted)]">·</span>
-                        <span className={styles.company}>
-                          {exp.company}
-                        </span>
-                      </div>
-                      <p className={styles.description}>
-                        {exp.description[language]}
-                      </p>
-                      {stackString && (
-                        <p className={styles.techStack}>
-                          {stackString}
-                        </p>
-                      )}
+                    <div className={styles.header}>
+                      <h3 className={styles.role}>
+                        {exp.role[language]}
+                      </h3>
+                      <span className="text-xs text-[var(--text-muted)]">·</span>
+                      <span className={styles.company}>
+                        {exp.company}
+                      </span>
                     </div>
-                  </article>
-                );
-              })}
+                    <p className={styles.description}>
+                      {exp.description[language]}
+                    </p>
+                  </div>
+
+                  {exp.tags && exp.tags.length > 0 && (
+                    <div className={styles.tagList}>
+                      {exp.tags.map((tag, idx) => (
+                        <span key={idx} className={styles.techTag}>
+                          {typeof tag === 'string' ? tag : tag[language]}
+                        </span>
+                      ))}
+                    </div>
+                  )}
+                </article>
+              ))}
             </motion.div>
           ) : (
             <motion.div
