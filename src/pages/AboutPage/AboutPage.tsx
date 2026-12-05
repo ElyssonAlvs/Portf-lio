@@ -81,8 +81,27 @@ export const AboutPage = () => {
   const prefersReducedMotion = useReducedMotion();
 
   const [activeYear, setActiveYear] = useState<string>(aboutData.timeline[0]?.year ?? '2022');
+  const [selectedCategory, setSelectedCategory] = useState<MilestoneCategory | 'all'>('all');
   const [copiedEmail, setCopiedEmail] = useState<string | null>(null);
   const [lightbox, setLightbox] = useState<LightboxState | null>(null);
+
+  const availableCategories = Array.from(
+    new Set(
+      aboutData.timeline.flatMap((entry) =>
+        entry.pt.milestones.map((m) => m.category)
+      )
+    )
+  );
+
+  const filteredTimeline = aboutData.timeline
+    .map((entry) => ({
+      ...entry,
+      milestonesForLang:
+        selectedCategory === 'all'
+          ? entry[language].milestones
+          : entry[language].milestones.filter((m) => m.category === selectedCategory),
+    }))
+    .filter((entry) => selectedCategory === 'all' || entry.milestonesForLang.length > 0);
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'auto' });
@@ -264,49 +283,88 @@ export const AboutPage = () => {
           </div>
         </div>
 
-        {/* Sticky Year Selector */}
-        <nav
-          aria-label={language === 'pt' ? 'Navegação por ano' : 'Timeline year navigation'}
-          className="sticky top-[68px] z-20 mb-8 py-2.5 px-3 rounded-sm border border-[var(--border-strong)] bg-[var(--surface)] shadow-[4px_4px_0px_var(--border)] flex items-center gap-2 overflow-x-auto"
-        >
-          <span className="font-mono text-[11px] text-[var(--text-muted)] uppercase tracking-wider px-1 shrink-0">
-            {language === 'pt' ? 'Ano:' : 'Year:'}
-          </span>
-          {aboutData.timeline.map((entry) => {
-            const isActive = activeYear === entry.year;
-            return (
-              <button
-                key={entry.year}
-                type="button"
-                onClick={() => scrollToYear(entry.year)}
-                className={`relative font-mono text-xs font-bold px-3 py-1 rounded-sm border transition-colors duration-150 cursor-pointer shrink-0 ${
-                  isActive
-                    ? 'text-[#09090b] border-[var(--border-strong)] shadow-[2px_2px_0px_var(--border-strong)]'
-                    : 'bg-[var(--surface-inset)] text-[var(--text-secondary)] border-[var(--border)] hover:border-[var(--accent)] hover:text-[var(--text-primary)]'
-                }`}
-              >
-                {isActive && (
-                  <motion.span
-                    layoutId="about-active-year"
-                    className="absolute inset-0 bg-[var(--accent)] rounded-sm -z-0"
-                    transition={
-                      prefersReducedMotion
-                        ? { duration: 0 }
-                        : { type: 'spring', stiffness: 420, damping: 32 }
-                    }
-                  />
-                )}
-                <span className="relative z-10">{entry.year}</span>
-              </button>
-            );
-          })}
-        </nav>
+        {/* Sticky Year Selector + Category Filters */}
+        <div className="sticky top-[68px] z-20 mb-8 space-y-2">
+          <nav
+            aria-label={language === 'pt' ? 'Navegação por ano' : 'Timeline year navigation'}
+            className="py-2.5 px-3 rounded-sm border border-[var(--border-strong)] bg-[var(--surface)] shadow-[4px_4px_0px_var(--border)] flex flex-wrap items-center gap-2"
+          >
+            <span className="font-mono text-[11px] text-[var(--text-muted)] uppercase tracking-wider px-1 shrink-0">
+              {language === 'pt' ? 'Ano:' : 'Year:'}
+            </span>
+            {filteredTimeline.map((entry) => {
+              const isActive = activeYear === entry.year;
+              return (
+                <button
+                  key={entry.year}
+                  type="button"
+                  onClick={() => scrollToYear(entry.year)}
+                  className={`relative font-mono text-xs font-bold px-3 py-1 rounded-sm border transition-colors duration-150 cursor-pointer shrink-0 ${
+                    isActive
+                      ? 'text-[#09090b] border-[var(--border-strong)] shadow-[2px_2px_0px_var(--border-strong)]'
+                      : 'bg-[var(--surface-inset)] text-[var(--text-secondary)] border-[var(--border)] hover:border-[var(--accent)] hover:text-[var(--text-primary)]'
+                  }`}
+                >
+                  {isActive && (
+                    <motion.span
+                      layoutId="about-active-year"
+                      className="absolute inset-0 bg-[var(--accent)] rounded-sm -z-0"
+                      transition={
+                        prefersReducedMotion
+                          ? { duration: 0 }
+                          : { type: 'spring', stiffness: 420, damping: 32 }
+                      }
+                    />
+                  )}
+                  <span className="relative z-10">{entry.year}</span>
+                </button>
+              );
+            })}
+          </nav>
+
+          {/* Category Filter Chips */}
+          <div
+            role="group"
+            aria-label={language === 'pt' ? 'Filtrar marcos por categoria' : 'Filter milestones by category'}
+            className="flex flex-wrap items-center gap-1.5 px-1"
+          >
+            <button
+              type="button"
+              onClick={() => setSelectedCategory('all')}
+              className={`font-mono text-[11px] px-2.5 py-1 rounded-sm border transition-colors cursor-pointer ${
+                selectedCategory === 'all'
+                  ? 'bg-[var(--surface)] border-[var(--accent)] text-[var(--accent)] font-bold'
+                  : 'bg-[var(--surface-inset)] border-[var(--border)] text-[var(--text-muted)] hover:text-[var(--text-primary)]'
+              }`}
+            >
+              {language === 'pt' ? 'Todos' : 'All'}
+            </button>
+            {availableCategories.map((cat) => {
+              const active = selectedCategory === cat;
+              return (
+                <button
+                  key={cat}
+                  type="button"
+                  onClick={() => setSelectedCategory(cat)}
+                  className={`font-mono text-[11px] px-2.5 py-1 rounded-sm border transition-colors cursor-pointer ${
+                    active
+                      ? 'bg-[var(--surface)] border-[var(--accent)] text-[var(--accent)] font-bold'
+                      : 'bg-[var(--surface-inset)] border-[var(--border)] text-[var(--text-muted)] hover:text-[var(--text-primary)]'
+                  }`}
+                >
+                  {categoryLabels[cat][language]}
+                </button>
+              );
+            })}
+          </div>
+        </div>
 
         {/* Timeline Spine & Year Articles */}
         <div className="relative pl-4 sm:pl-8 border-l-2 border-[var(--border-strong)] space-y-12">
-          {aboutData.timeline.map((entry) => {
+          {filteredTimeline.map((entry) => {
             const locale = entry[language];
-            const hasImages = entry.images.length > 0;
+            const milestones = entry.milestonesForLang;
+            const hasImages = entry.images.length > 0 && selectedCategory === 'all';
 
             return (
               <motion.article
@@ -348,7 +406,7 @@ export const AboutPage = () => {
                 <div className="space-y-6">
                   {/* Milestones Grid */}
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
-                    {locale.milestones.map((item) => (
+                    {milestones.map((item) => (
                       <motion.div
                         key={item.id}
                         whileHover={prefersReducedMotion ? undefined : { y: -2 }}

@@ -1,5 +1,6 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, lazy, Suspense } from 'react'
 import { Routes, Route, Navigate, useLocation } from 'react-router-dom'
+import Lenis from 'lenis'
 import { useLanguage } from './contexts/LanguageContext'
 import { Header } from './components/layout/Header/Header'
 import { Footer } from './components/layout/Footer/Footer'
@@ -9,10 +10,15 @@ import { Experience } from './components/sections/Experience/Experience'
 import { Skills } from './components/sections/Skills/Skills'
 import { Publications } from './components/sections/Publications/Publications'
 import { Contact } from './components/sections/Contact/Contact'
-import { ProjectDetail } from './pages/ProjectDetail/ProjectDetail'
-import { AboutPage } from './pages/AboutPage/AboutPage'
 import { ChatWidget } from './components/chat/ChatWidget'
 import { NeuralBackground } from './components/layout/NeuralBackground'
+
+const ProjectDetail = lazy(() =>
+  import('./pages/ProjectDetail/ProjectDetail').then((m) => ({ default: m.ProjectDetail }))
+)
+const AboutPage = lazy(() =>
+  import('./pages/AboutPage/AboutPage').then((m) => ({ default: m.AboutPage }))
+)
 
 interface HomeProps {
   setActiveTab: (tab: string) => void
@@ -82,6 +88,29 @@ function App() {
   const location = useLocation()
 
   useEffect(() => {
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    if (prefersReduced) return
+
+    const lenis = new Lenis({
+      duration: 1.05,
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      smoothWheel: true,
+    })
+
+    let rafId = 0
+    const raf = (time: number) => {
+      lenis.raf(time)
+      rafId = requestAnimationFrame(raf)
+    }
+    rafId = requestAnimationFrame(raf)
+
+    return () => {
+      cancelAnimationFrame(rafId)
+      lenis.destroy()
+    }
+  }, [])
+
+  useEffect(() => {
     // Update HTML lang attribute
     document.documentElement.lang = language
 
@@ -133,12 +162,14 @@ function App() {
       <Header activeTab={activeTab} setActiveTab={setActiveTab} />
       
       <main className="container flex-grow py-6 md:py-10" style={{ position: 'relative', zIndex: 1 }}>
-        <Routes>
-          <Route path="/" element={<HomePage setActiveTab={setActiveTab} />} />
-          <Route path="/about" element={<AboutPage />} />
-          <Route path="/project/:projectId" element={<ProjectDetail />} />
-          <Route path="*" element={<Navigate to="/" replace />} />
-        </Routes>
+        <Suspense fallback={<div className="py-20 text-center font-mono text-xs text-[var(--text-muted)]">...</div>}>
+          <Routes>
+            <Route path="/" element={<HomePage setActiveTab={setActiveTab} />} />
+            <Route path="/about" element={<AboutPage />} />
+            <Route path="/project/:projectId" element={<ProjectDetail />} />
+            <Route path="*" element={<Navigate to="/" replace />} />
+          </Routes>
+        </Suspense>
       </main>
 
       <Footer />

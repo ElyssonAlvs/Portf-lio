@@ -159,9 +159,11 @@ export async function buildKnowledge({
     github: 'https://github.com/ElyssonAlvs',
     linkedin: 'https://www.linkedin.com/in/elysson-alves',
     bio: {
-      pt: 'Graduando em Sistemas de Informação pela Universidade Federal do Ceará (UFC). Experiência em desenvolvimento backend (NestJS, FastAPI, Node.js), modelagem de dados, arquiteturas orientadas a agentes de IA (LangGraph, MCP, BDI) e metodologias ágeis Scrum.',
-      en: 'Information Systems undergraduate at Universidade Federal do Ceará (UFC). Experience in backend development (NestJS, FastAPI, Node.js), relational data modeling, AI agentic architectures (LangGraph, MCP, BDI), and agile Scrum methodologies.',
+      pt: 'Bacharel em Sistemas de Informação pela Universidade Federal do Ceará (UFC). Experiência em desenvolvimento backend (NestJS, FastAPI, Node.js), modelagem de dados, agentes de IA (LangGraph, MCP, RAG) e metodologias ágeis.',
+      en: 'B.S. in Information Systems from Universidade Federal do Ceará (UFC). Experience in backend development (NestJS, FastAPI, Node.js), relational data modeling, AI agents (LangGraph, MCP, RAG), and agile methodologies.',
     },
+    aboutSummary:
+      'Formado em SI na UFC Quixadá (2022–2026). Foi bolsista, gerente financeiro, gerente de projetos e coordenador geral no PET-SI (organizou o WTISC 2024, 2025 e 2026), conselheiro da Avante Tech Jr. e estagiário no NPI (Prontuário Odontológico e sistema PDI). Hoje atua como dev backend voluntário na SpeedMed enquanto busca vaga na área e se prepara para o mestrado.',
     education: educationList,
     certifications: [
       'AWS Academy Graduate - AWS Academy Cloud Foundations',
@@ -171,6 +173,7 @@ export async function buildKnowledge({
       'Ciência de Dados para Iniciantes',
     ],
     awards: [
+      '1º Lugar como Best Paper na categoria PET na XVI edição dos Encontros Universitários da UFC Quixadá (nov/2026)',
       '1º Lugar como Melhor Trabalho (Best Paper - Melhor Resumo) na XV edição dos Encontros Universitários da UFC (2025)',
       'Top 3 Melhores Trabalhos de Graduação no WESAAC 2025 (Workshop-Escola de Sistemas de Agentes, SBBD & BRACIS 2025)',
     ],
