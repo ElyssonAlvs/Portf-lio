@@ -1,0 +1,710 @@
+{
+  "meta": {
+    "entryPoint": {
+      "pt": "sobre mim...",
+      "en": "about me..."
+    },
+    "contacts": {
+      "industry": {
+        "label": {
+          "pt": "Mercado & Projetos",
+          "en": "Industry & Projects"
+        },
+        "email": "elyssontech@gmail.com"
+      },
+      "research": {
+        "label": {
+          "pt": "Pesquisa & Acadêmico",
+          "en": "Research & Academic"
+        },
+        "email": "elyssonalvs@alu.ufc.br"
+      }
+    }
+  },
+  "intro": {
+    "pt": {
+      "title": "Sobre mim",
+      "subtitle": "Desenvolvedor BackEnd, entusiasta de IA aplicada e Bacharel em Sistemas de Informação pela UFC Quixadá.",
+      "paragraphs": [
+        "Sou formado em Sistemas de Informação pela Universidade Federal do Ceará (Campus Quixadá) e atualmente atuo como Desenvolvedor BackEnd voluntário na SpeedMed, construindo APIs REST, modelagem de dados e arquitetura monorepo com NestJS, Prisma, PostgreSQL, Docker e testes automatizados. Hoje busco uma oportunidade profissional na área de Desenvolvimento BackEnd / IA e me preparo para ingressar no mestrado para aprofundar minha capacitação acadêmica e técnica.",
+        "Meu interesse por tecnologia sempre andou junto com organização, gestão e processos. Na graduação, passei pelo Núcleo de Práticas em Informática (NPI/UFC) como desenvolvedor full stack (Java/Spring Boot e Vue.js) entregando sistemas reais como o Prontuário Odontológico e a plataforma do PDI, além de ter sido bolsista, gerente de finanças, gerente de projetos e coordenador geral no PET-SI.",
+        "Na pesquisa e no ecossistema de dados e IA, publico e desenvolvo estudos ligando metodologias ágeis, BPM, Business Intelligence e Sistemas Multiagentes — incluindo premiações como Best Paper nos Encontros Universitários (2025 e 2026) e Top 3 Trabalhos de Graduação no WESAAC 2025 (publicado na REIC/SBC). Atualmente exploro agentes autônomos, RAG, MCP e IA integrada como parte real da engenharia de software."
+      ],
+      "timelinePrompt": "Quer conhecer a história completa? Role abaixo para acompanhar minha trajetória ano a ano."
+    },
+    "en": {
+      "title": "About me",
+      "subtitle": "Backend Developer, applied AI enthusiast, and B.S. in Information Systems from UFC Quixadá.",
+      "paragraphs": [
+        "I hold a B.S. in Information Systems from the Federal University of Ceará (UFC – Quixadá Campus) and currently work as a volunteer Backend Developer at SpeedMed, building REST APIs, data models, and monorepo architectures with NestJS, Prisma, PostgreSQL, Docker, and automated testing. I am currently seeking a full-time opportunity in Backend / AI engineering while preparing for a Master's degree to further advance my academic and technical career.",
+        "My interest in technology has always gone hand in hand with organization, management, and processes. During college, I worked as a Full Stack Developer at NPI/UFC (Java/Spring Boot and Vue.js), delivering real-world systems such as a Dental Electronic Health Record and an Institutional Development Plan (PDI) platform, while also serving as a fellow, Finance Manager, Project Manager, and General Coordinator at PET-SI.",
+        "On the academic and data/AI side, I research and build solutions connecting agile methodologies, BPM, Business Intelligence, and Multi-Agent Systems—earning Best Paper awards at UFC's Encontros Universitários (2025 and 2026) and Top 3 Undergraduate Papers at WESAAC 2025 (published in REIC/SBC). Today, I focus on autonomous agents, RAG, MCP, and AI workflows as core parts of software engineering."
+      ],
+      "timelinePrompt": "Want the full story? Scroll down to explore my journey year by year."
+    }
+  },
+  "timeline": [
+    {
+      "year": "2022",
+      "pt": {
+        "headline": "O início em Quixadá",
+        "summary": "Aprovado em Sistemas de Informação na UFC – Campus Quixadá, no coração do Sertão Central. A escolha nasceu durante a pandemia pela vontade de unir tecnologia com organização, administração e gestão de processos.",
+        "milestones": [
+          {
+            "id": "ufc-entry-2022",
+            "date": "2022",
+            "category": "academic",
+            "title": "Ingresso em Sistemas de Informação (UFC Quixadá)",
+            "description": "Início da graduação no campus do Sertão Central, atraído pela grade que conecta engenharia de software, análise de negócios e gestão organizacional."
+          }
+        ]
+      },
+      "en": {
+        "headline": "Starting out in Quixadá",
+        "summary": "Admitted to Information Systems at UFC – Quixadá Campus, in Ceará's Sertão Central. The choice grew during the pandemic from a desire to connect technology with organization, business management, and processes.",
+        "milestones": [
+          {
+            "id": "ufc-entry-2022",
+            "date": "2022",
+            "category": "academic",
+            "title": "Started B.S. in Information Systems (UFC Quixadá)",
+            "description": "Began undergraduate studies in the Sertão Central campus, drawn by a curriculum bridging software engineering, business analysis, and organizational management."
+          }
+        ]
+      },
+      "images": [
+        {
+          "src": "images/2022/ufc-quixada-campus.png",
+          "alt": {
+            "pt": "Pátio da UFC Campus Quixadá com os monólitos ao fundo",
+            "en": "UFC Quixadá Campus courtyard with the monoliths in the background"
+          },
+          "caption": {
+            "pt": "Campus da UFC em Quixadá, no Sertão Central cearense.",
+            "en": "UFC Quixadá Campus, in Ceará's Sertão Central."
+          }
+        },
+        {
+          "src": "images/2022/ufc-quixada-aerea.png",
+          "alt": {
+            "pt": "Vista aérea do Campus da UFC em Quixadá",
+            "en": "Aerial view of the UFC Quixadá Campus"
+          },
+          "caption": {
+            "pt": "Vista aérea do campus cercado pelos monólitos de Quixadá.",
+            "en": "Aerial view of the campus surrounded by Quixadá's monoliths."
+          }
+        }
+      ]
+    },
+    {
+      "year": "2023",
+      "pt": {
+        "headline": "Primeiros passos na pesquisa",
+        "summary": "Ano mais discreto, mas marcante pelo primeiro contato com iniciação científica e apresentação oral nos Encontros Universitários.",
+        "milestones": [
+          {
+            "id": "eu-2023-fakenews",
+            "date": "2023",
+            "category": "research",
+            "title": "Encontros Universitários 2023 — Iniciação Científica",
+            "description": "Apresentação oral do trabalho 'Um estudo sobre grupos de \"Fake News\" nas Universidades públicas federais cearenses com a ilusão do anonimato' (orientação de João Ferreira de Lavor), analisando ética digital e o PL nº 2630/2020."
+          }
+        ]
+      },
+      "en": {
+        "headline": "First steps in research",
+        "summary": "A quieter year, yet notable for my first undergraduate research project and oral presentation at UFC's Encontros Universitários.",
+        "milestones": [
+          {
+            "id": "eu-2023-fakenews",
+            "date": "2023",
+            "category": "research",
+            "title": "Encontros Universitários 2023 — Undergraduate Research",
+            "description": "Oral presentation of a study on 'Fake News' groups and online anonymity across federal universities in Ceará (advised by Prof. João Ferreira de Lavor), analyzing digital ethics and Bill 2630/2020."
+          }
+        ]
+      },
+      "images": []
+    },
+    {
+      "year": "2024",
+      "pt": {
+        "headline": "Entrada no PET-SI e o desafio do WTISC",
+        "summary": "Ano de amadurecimento acadêmico e de liderança: aprovação em 1º lugar no PET-SI, gestão financeira, superação de disciplinas difíceis sem reprovações e organização do XVII WTISC em menos de dois meses após a greve.",
+        "milestones": [
+          {
+            "id": "pet-si-2024",
+            "date": "Mar/2024",
+            "category": "leadership",
+            "title": "Aprovação em 1º lugar no PET-SI UFC Quixadá",
+            "description": "Ingresso como bolsista do Programa de Educação Tutorial com a proposta do projeto de ensino PET BI (Business Intelligence e Power BI)."
+          },
+          {
+            "id": "wtisc-2024",
+            "date": "Nov/2024",
+            "category": "event",
+            "title": "XVII WTISC — Indústria 5.0 (Audiovisual & Streaming)",
+            "description": "Evento arquitetado em menos de 2 meses após o retorno da greve, impactando mais de 500 pessoas. Atuação na produção audiovisual, lives, streaming e controle de som ambiente."
+          },
+          {
+            "id": "pet-financas-2024",
+            "date": "Nov/2024 – Ago/2025",
+            "category": "leadership",
+            "title": "Gerente de Finanças no PET-SI",
+            "description": "Liderança do setor financeiro, controle de fluxo de caixa e elaboração de balanços semestrais para tomada de decisão."
+          },
+          {
+            "id": "eu-2024",
+            "date": "2024",
+            "category": "research",
+            "title": "Encontros Universitários 2024",
+            "description": "Autor de 'Introdução à Análise de Dados com Python' e coautor em projetos do PET-SI (Acompanhamento de Calouros e PETPlay)."
+          }
+        ]
+      },
+      "en": {
+        "headline": "Joining PET-SI & the WTISC challenge",
+        "summary": "A year of academic resilience and leadership: ranked 1st in the PET-SI selection, stepped into financial management, passed tough courses without failing any, and helped pull off XVII WTISC in under two months after a university strike.",
+        "milestones": [
+          {
+            "id": "pet-si-2024",
+            "date": "Mar 2024",
+            "category": "leadership",
+            "title": "Ranked 1st in PET-SI UFC Quixadá Selection",
+            "description": "Joined the Tutorial Education Program as a fellow with the teaching proposal PET BI (Business Intelligence & Power BI)."
+          },
+          {
+            "id": "wtisc-2024",
+            "date": "Nov 2024",
+            "category": "event",
+            "title": "XVII WTISC — Industry 5.0 (Audiovisual & Streaming)",
+            "description": "Organized in under 2 months after the academic strike, reaching 500+ attendees. Handled audiovisual production, livestreams, and live sound."
+          },
+          {
+            "id": "pet-financas-2024",
+            "date": "Nov 2024 – Aug 2025",
+            "category": "leadership",
+            "title": "Finance Manager at PET-SI",
+            "description": "Led the finance team, managed cash flow, and produced semi-annual financial reports to support group decisions."
+          },
+          {
+            "id": "eu-2024",
+            "date": "2024",
+            "category": "research",
+            "title": "Encontros Universitários 2024",
+            "description": "Author of 'Introduction to Data Analysis with Python' and co-author on PET-SI projects (Freshmen Mentoring and PETPlay)."
+          }
+        ]
+      },
+      "images": [
+        {
+          "src": "images/2024/aprovacao-pet-si.png",
+          "alt": {
+            "pt": "Edital 01/2024 com aprovação em 1º lugar no PET-SI",
+            "en": "Official selection result ranking 1st for PET-SI 2024"
+          },
+          "caption": {
+            "pt": "Resultado da seleção PET-SI 2024 (1º lugar).",
+            "en": "PET-SI 2024 selection result (1st place)."
+          }
+        },
+        {
+          "src": "images/2024/wtisc-2024-equipe.png",
+          "alt": {
+            "pt": "Equipe organizadora com a faixa do WTISC 2024",
+            "en": "Organizing team holding the WTISC 2024 banner"
+          },
+          "caption": {
+            "pt": "Equipe do PET-SI na organização do WTISC 2024.",
+            "en": "PET-SI organizing team at WTISC 2024."
+          }
+        },
+        {
+          "src": "images/2024/wtisc-2024-trio.png",
+          "alt": {
+            "pt": "Integrantes com camisa do WTISC 2024 no painel do evento",
+            "en": "Team members in WTISC 2024 shirts in front of the event backdrop"
+          },
+          "caption": {
+            "pt": "Bastidores do WTISC 2024 — tema Indústria 5.0.",
+            "en": "Behind the scenes at WTISC 2024 — Industry 5.0."
+          }
+        },
+        {
+          "src": "images/2024/wtisc-2024-audiovisual.png",
+          "alt": {
+            "pt": "Equipe operando transmissão e audiovisual no WTISC 2024",
+            "en": "Team running livestream and audiovisual setup at WTISC 2024"
+          },
+          "caption": {
+            "pt": "Produção audiovisual, streaming e som durante o evento.",
+            "en": "Audiovisual production, streaming, and sound during the event."
+          }
+        },
+        {
+          "src": "images/2024/wtisc-2024-auditorio.png",
+          "alt": {
+            "pt": "Auditório lotado durante palestra do WTISC 2024",
+            "en": "Packed auditorium during a WTISC 2024 talk"
+          },
+          "caption": {
+            "pt": "Auditório cheio no WTISC 2024 (+500 participantes).",
+            "en": "Full auditorium at WTISC 2024 (500+ attendees)."
+          }
+        }
+      ]
+    },
+    {
+      "year": "2025",
+      "pt": {
+        "headline": "Ano divisor de águas: congressos, dados, gestão e estágio",
+        "summary": "Uma verdadeira montanha-russa de entregas: conselheiro na Avante Tech Jr., gerência geral do WTISC 2025, publicações no CSBC, ENEPET e WESAAC (Top 3), execução do PET BI, Estágio I no NPI e Best Paper nos EUs 2025.",
+        "milestones": [
+          {
+            "id": "avante-2025",
+            "date": "Jan–Dez/2025",
+            "category": "leadership",
+            "title": "Conselheiro na Avante Tech Jr.",
+            "description": "Atuação em governança corporativa, compliance, fiscalização estatutária e apoio estratégico junto à empresa júnior do campus."
+          },
+          {
+            "id": "wtisc-2025",
+            "date": "Jun/2025",
+            "category": "event",
+            "title": "XVIII WTISC — Carreiras Tech (Gerência Geral)",
+            "description": "Um dos gerentes da organização geral do evento (25–27 de junho), estruturado em 10 setores colaborativos e com mais de 300 inscritos."
+          },
+          {
+            "id": "csbc-2025",
+            "date": "Jul/2025",
+            "category": "research",
+            "title": "45º CSBC (Maceió/AL) — 2 artigos completos",
+            "description": "Coautor de dois artigos completos no WEI/CSBC: 'Acompanhamento de Calouros em SI' e 'Gamificação no Ensino da Gerência de Projetos de Software'."
+          },
+          {
+            "id": "pet-gp-2025",
+            "date": "Ago/2025 – Ago/2026",
+            "category": "leadership",
+            "title": "Gerente de Projetos no PET-SI",
+            "description": "Apoio aos bolsistas nos projetos de ensino, pesquisa e extensão, gestão de tarefas e reuniões semanais."
+          },
+          {
+            "id": "enepet-2025",
+            "date": "Set/2025",
+            "category": "research",
+            "title": "XXIV ENEPET (Fortaleza/CE) & Maratona SBC",
+            "description": "Apresentação do artigo 'A Estrutura em Núcleos como Estratégia de Organização no PET-SI' e atuação na comissão de comunicação. No mesmo mês, apoio na organização da 1ª fase da Maratona de Programação SBC."
+          },
+          {
+            "id": "npi-estagio1-2025",
+            "date": "Set–Dez/2025",
+            "category": "work",
+            "title": "Estágio I no NPI/UFC — Prontuário Odontológico",
+            "description": "Desenvolvedor Full-Stack (Java/Spring Boot e Vue.js) no sistema Odontuário para clínicas de odontologia da UFC, implementando os módulos de Cirurgia e Panorâmica e pagando dívidas técnicas."
+          },
+          {
+            "id": "wesaac-2025",
+            "date": "Out/2025",
+            "category": "award",
+            "title": "WESAAC / SBBD & BRACIS 2025 — Top 3 Trabalhos de Graduação",
+            "description": "Apresentação do artigo 'Agile Methodology and AI in Multi-Agent Systems: An agent for planning and executing sprints' (n8n + Scrum + IA), eleito Top 3 e convidado para versão estendida na REIC."
+          },
+          {
+            "id": "petbi-2025",
+            "date": "Out–Dez/2025",
+            "category": "teaching",
+            "title": "Coordenação do Projeto de Ensino PET BI",
+            "description": "8 encontros práticos de Power BI (Power Query, modelagem, DAX e storytelling) em parceria com a disciplina Gestão da Informação e do Conhecimento."
+          },
+          {
+            "id": "eu-2025",
+            "date": "Dez/2025",
+            "category": "award",
+            "title": "Encontros Universitários 2025 — 1º Lugar (Best Paper)",
+            "description": "Apresentação sobre a gestão por setores do WTISC 2025, organização da Mini-Maratona e coautoria no artigo vencedor de 1º Lugar (Best Paper): 'MFUP como Estratégia de Ensino para Ingressantes em SI'."
+          },
+          {
+            "id": "tcc1-2025",
+            "date": "2025",
+            "category": "academic",
+            "title": "TCC 1 em BPM e Mapeamento de Processos",
+            "description": "Desenvolvimento do protocolo e execução inicial do Mapeamento Sistemático da Literatura sobre MP e BPM em organizações de desenvolvimento de software."
+          }
+        ]
+      },
+      "en": {
+        "headline": "A watershed year: conferences, data, leadership & internship",
+        "summary": "A true rollercoaster of milestones: Board Advisor at Avante Tech Jr., general management of WTISC 2025, papers at CSBC, ENEPET, and WESAAC (Top 3), teaching PET BI, Internship I at NPI, and Best Paper at EUs 2025.",
+        "milestones": [
+          {
+            "id": "avante-2025",
+            "date": "Jan–Dec 2025",
+            "category": "leadership",
+            "title": "Board Advisor at Avante Tech Jr.",
+            "description": "Corporate governance, compliance oversight, and strategic advisory for the campus junior enterprise."
+          },
+          {
+            "id": "wtisc-2025",
+            "date": "Jun 2025",
+            "category": "event",
+            "title": "XVIII WTISC — Tech Careers (General Management)",
+            "description": "Co-led general organization (June 25–27) across 10 collaborative sectors, reaching 300+ registrants."
+          },
+          {
+            "id": "csbc-2025",
+            "date": "Jul 2025",
+            "category": "research",
+            "title": "45th CSBC (Maceió/AL) — 2 full papers",
+            "description": "Co-authored two full papers at WEI/CSBC on freshmen mentoring in Information Systems and gamification in Software Project Management education."
+          },
+          {
+            "id": "pet-gp-2025",
+            "date": "Aug 2025 – Aug 2026",
+            "category": "leadership",
+            "title": "Project Manager at PET-SI",
+            "description": "Supported fellows across teaching, research, and outreach projects, managing workflows and weekly meetings."
+          },
+          {
+            "id": "enepet-2025",
+            "date": "Sep 2025",
+            "category": "research",
+            "title": "XXIV ENEPET (Fortaleza) & SBC Programming Marathon",
+            "description": "Presented 'The Hub Structure as an Organization Strategy in PET-SI' and served on the communications committee. Also helped organize the 1st phase of the SBC Programming Marathon."
+          },
+          {
+            "id": "npi-estagio1-2025",
+            "date": "Sep–Dec 2025",
+            "category": "work",
+            "title": "Internship I at NPI/UFC — Dental EHR",
+            "description": "Full-Stack Developer (Java/Spring Boot and Vue.js) on the Odontuário clinical system for UFC's dentistry clinics, delivering Surgery and Panoramic modules."
+          },
+          {
+            "id": "wesaac-2025",
+            "date": "Oct 2025",
+            "category": "award",
+            "title": "WESAAC / SBBD & BRACIS 2025 — Top 3 Undergraduate Papers",
+            "description": "Presented 'Agile Methodology and AI in Multi-Agent Systems: An agent for planning and executing sprints' (n8n + Scrum + AI), selected Top 3 and invited for an extended REIC journal paper."
+          },
+          {
+            "id": "petbi-2025",
+            "date": "Oct–Dec 2025",
+            "category": "teaching",
+            "title": "Led the PET BI Teaching Project",
+            "description": "8 hands-on Power BI sessions (Power Query, data modeling, DAX, and storytelling) partnered with the Information & Knowledge Management course."
+          },
+          {
+            "id": "eu-2025",
+            "date": "Dec 2025",
+            "category": "award",
+            "title": "Encontros Universitários 2025 — 1st Place (Best Paper)",
+            "description": "Presented the sector-based management model of WTISC 2025, co-organized the Mini-Marathon, and co-authored the 1st Place Best Paper on MFUP active learning."
+          },
+          {
+            "id": "tcc1-2025",
+            "date": "2025",
+            "category": "academic",
+            "title": "Thesis Part 1 (TCC 1) in BPM & Process Mapping",
+            "description": "Designed the protocol and began the Systematic Literature Mapping on Process Mapping and BPM in software development organizations."
+          }
+        ]
+      },
+      "images": [
+        {
+          "src": "images/2025/wtisc-2025-equipe.jpg",
+          "alt": {
+            "pt": "Equipe organizadora do XVIII WTISC 2025 com camisas roxas",
+            "en": "XVIII WTISC 2025 organizing team in purple shirts"
+          },
+          "caption": {
+            "pt": "Equipe organizadora do XVIII WTISC 2025 — Carreiras Tech.",
+            "en": "XVIII WTISC 2025 organizing team — Tech Careers."
+          }
+        },
+        {
+          "src": "images/2025/wtisc-2025-auditorio.jpg",
+          "alt": {
+            "pt": "Auditório lotado durante o XVIII WTISC 2025",
+            "en": "Packed auditorium during XVIII WTISC 2025"
+          },
+          "caption": {
+            "pt": "Auditório cheio no WTISC 2025 (+300 inscritos).",
+            "en": "Full auditorium at WTISC 2025 (300+ registrants)."
+          }
+        },
+        {
+          "src": "images/2025/csbc-2025-maceio.png",
+          "alt": {
+            "pt": "Elysson no painel do 45º CSBC em Maceió-AL",
+            "en": "Elysson at the 45th CSBC backdrop in Maceió-AL"
+          },
+          "caption": {
+            "pt": "45º CSBC em Maceió-AL (julho/2025).",
+            "en": "45th CSBC in Maceió-AL (July 2025)."
+          }
+        },
+        {
+          "src": "images/2025/csbc-2025-artigos.png",
+          "alt": {
+            "pt": "Títulos dos dois artigos publicados no 45º CSBC",
+            "en": "Titles of the two papers published at the 45th CSBC"
+          },
+          "caption": {
+            "pt": "Dois trabalhos completos publicados no CSBC/WEI 2025.",
+            "en": "Two full papers published at CSBC/WEI 2025."
+          }
+        },
+        {
+          "src": "images/2025/enepet-2025-apresentacao.png",
+          "alt": {
+            "pt": "Apresentação de artigo no XXIV ENEPET em Fortaleza",
+            "en": "Paper presentation at XXIV ENEPET in Fortaleza"
+          },
+          "caption": {
+            "pt": "Apresentação no XXIV ENEPET sobre a estrutura em núcleos do PET-SI.",
+            "en": "Presentation at XXIV ENEPET on PET-SI's hub-based structure."
+          }
+        },
+        {
+          "src": "images/2025/enepet-2025-banner-1.png",
+          "alt": {
+            "pt": "Equipe do PET-SI no banner do ENEPET Fortaleza 2025",
+            "en": "PET-SI team in front of the ENEPET Fortaleza 2025 banner"
+          },
+          "caption": {
+            "pt": "Delegação do PET-SI no XXIV ENEPET.",
+            "en": "PET-SI delegation at XXIV ENEPET."
+          }
+        },
+        {
+          "src": "images/2025/maratona-sbc-2025.png",
+          "alt": {
+            "pt": "Equipe organizadora da Maratona de Programação SBC 2025",
+            "en": "Organizing team of the 2025 SBC Programming Marathon"
+          },
+          "caption": {
+            "pt": "Organização da 1ª fase da Maratona de Programação SBC 2025.",
+            "en": "Organizing the 1st phase of the 2025 SBC Programming Marathon."
+          }
+        },
+        {
+          "src": "images/2025/wesaac-2025-top3.png",
+          "alt": {
+            "pt": "Lista dos 3 melhores trabalhos de graduação do WESAAC 2025",
+            "en": "List of Top 3 Undergraduate Papers at WESAAC 2025"
+          },
+          "caption": {
+            "pt": "Top 3 Melhores Trabalhos de Graduação no WESAAC 2025 (convite REIC).",
+            "en": "Top 3 Undergraduate Papers at WESAAC 2025 (REIC invitation)."
+          }
+        },
+        {
+          "src": "images/2025/petbi-2025-turma.png",
+          "alt": {
+            "pt": "Turma do projeto de ensino PET BI em sala de aula",
+            "en": "PET BI teaching project class photo"
+          },
+          "caption": {
+            "pt": "Execução do projeto de ensino PET BI com Power BI.",
+            "en": "Running the PET BI Power BI teaching project."
+          }
+        },
+        {
+          "src": "images/2025/npi-estagio1-prontuario.png",
+          "alt": {
+            "pt": "Apresentação do Prontuário Odontológico no NPI",
+            "en": "Presenting the Dental EHR project at NPI"
+          },
+          "caption": {
+            "pt": "Estágio I no NPI: apresentação do Prontuário Odontológico.",
+            "en": "Internship I at NPI: presenting the Dental EHR system."
+          }
+        },
+        {
+          "src": "images/2025/eu-2025-apresentacao.png",
+          "alt": {
+            "pt": "Apresentação nos Encontros Universitários 2025",
+            "en": "Presentation at Encontros Universitários 2025"
+          },
+          "caption": {
+            "pt": "Encontros Universitários 2025: relato sobre gestão por setores do WTISC.",
+            "en": "Encontros Universitários 2025: presenting WTISC sector-based management."
+          }
+        }
+      ]
+    },
+    {
+      "year": "2026",
+      "pt": {
+        "headline": "Conclusão de ciclo, SpeedMed e imersão em Agentes de IA",
+        "summary": "Defesa do TCC2 com nota máxima, Coordenação Geral do PET-SI, WTISC 2026 sobre Cibersegurança, Estágio II no NPI (sistema PDI), publicação na REIC, atuação voluntária como BackEnd na SpeedMed, projetos com Agentes de IA/RAG, Best Paper nos EUs 2026 e formatura. Atualmente sigo voluntário na SpeedMed enquanto busco oportunidade no mercado e ingresso no mestrado.",
+        "milestones": [
+          {
+            "id": "tcc2-2026",
+            "date": "Jan/2026",
+            "category": "academic",
+            "title": "Defesa do TCC2 com Nota Máxima",
+            "description": "Conclusão do Trabalho de Conclusão de Curso (21 de janeiro) sobre Mapeamento de Processos e BPM no desenvolvimento de software (orientação de Diana Braga)."
+          },
+          {
+            "id": "npi-estagio2-2026",
+            "date": "2026 (até Jul/2026)",
+            "category": "work",
+            "title": "Estágio II no NPI/UFC — Sistema PDI",
+            "description": "Desenvolvimento e entrega da plataforma de Plano de Desenvolvimento Institucional (PDI) com Java/Spring Boot e Vue.js, em contato direto com stakeholders."
+          },
+          {
+            "id": "reic-2026",
+            "date": "Abr/2026",
+            "category": "research",
+            "title": "Artigo publicado na REIC (SBC)",
+            "description": "Publicação da versão estendida do artigo de Sistemas Multiagentes e Scrum integrado ao n8n na Revista Eletrônica de Iniciação Científica em Computação."
+          },
+          {
+            "id": "wtisc-2026",
+            "date": "Mai/2026",
+            "category": "event",
+            "title": "Coordenador Geral do PET-SI & XIX WTISC",
+            "description": "Liderança na coordenação geral do PET-SI e realização do WTISC 2026 (20–22 de maio) com tema 'Cibersegurança na Era da IA: Protegendo a Inovação', estruturado em 12 setores e ação social com o PETSafe."
+          },
+          {
+            "id": "speedmed-2026",
+            "date": "Mai/2026 – Atual",
+            "category": "work",
+            "title": "Desenvolvedor BackEnd (Voluntário) na SpeedMed",
+            "description": "Atuação voluntária no backend de plataforma SaaS médica com NestJS, Prisma ORM, PostgreSQL, JWT, Zod, testes automatizados, Unleash (Feature Flags) e monorepo (pnpm, Turborepo, Docker)."
+          },
+          {
+            "id": "ai-projects-2026",
+            "date": "2026",
+            "category": "project",
+            "title": "Agentes de IA, RAG, Skills e MCP",
+            "description": "Construção de projetos práticos como TaskAgent V1/V2 (FastAPI, CrewAI + Gemini, LangGraph + Groq) e FinanceBOT V1/V2 (Telegram, n8n, ChromaDB/RAG e Ollama/Groq)."
+          },
+          {
+            "id": "formatura-2026",
+            "date": "Ago/2026",
+            "category": "academic",
+            "title": "Formatura em Sistemas de Informação (UFC)",
+            "description": "Colação de grau oficial como Bacharel em Sistemas de Informação pela Universidade Federal do Ceará – Campus Quixadá."
+          },
+          {
+            "id": "eu-2026",
+            "date": "Nov/2026",
+            "category": "award",
+            "title": "Encontros Universitários 2026 — 1º Lugar (Best Paper)",
+            "description": "1º Lugar como Best Paper na categoria PET com o trabalho 'Gestão por setores e extensão no WTISC 2026: Cibersegurança na Era da IA' (evento de 11 a 13 de novembro)."
+          }
+        ]
+      },
+      "en": {
+        "headline": "Graduation, SpeedMed & deep dive into AI Agents",
+        "summary": "Defended my senior thesis with a perfect score, served as PET-SI General Coordinator, delivered WTISC 2026 on Cybersecurity, completed Internship II at NPI (PDI platform), published in REIC, joined SpeedMed as a volunteer Backend Developer, built AI Agent/RAG systems, won Best Paper at EUs 2026, and graduated. Currently continuing as a volunteer at SpeedMed while seeking a market role and preparing for a Master's degree.",
+        "milestones": [
+          {
+            "id": "tcc2-2026",
+            "date": "Jan 2026",
+            "category": "academic",
+            "title": "Senior Thesis (TCC2) Defense — Top Score",
+            "description": "Completed my undergraduate thesis (Jan 21) on Process Mapping and BPM in software development (advised by Prof. Diana Braga)."
+          },
+          {
+            "id": "npi-estagio2-2026",
+            "date": "2026 (through Jul 2026)",
+            "category": "work",
+            "title": "Internship II at NPI/UFC — PDI Platform",
+            "description": "Built and delivered the Institutional Development Plan (PDI) platform with Java/Spring Boot and Vue.js, working directly with stakeholders."
+          },
+          {
+            "id": "reic-2026",
+            "date": "Apr 2026",
+            "category": "research",
+            "title": "Journal Paper Published in REIC (SBC)",
+            "description": "Published the extended experimental study on Multi-Agent Systems and Scrum integrated with n8n in the Brazilian Journal of Undergraduate Research in Computing."
+          },
+          {
+            "id": "wtisc-2026",
+            "date": "May 2026",
+            "category": "event",
+            "title": "PET-SI General Coordinator & XIX WTISC",
+            "description": "Served as General Coordinator of PET-SI and led WTISC 2026 (May 20–22) themed 'Cybersecurity in the AI Era: Protecting Innovation' across 12 sectors with social outreach via PETSafe."
+          },
+          {
+            "id": "speedmed-2026",
+            "date": "May 2026 – Present",
+            "category": "work",
+            "title": "Volunteer Backend Developer at SpeedMed",
+            "description": "Volunteer backend engineering for a healthcare SaaS platform using NestJS, Prisma ORM, PostgreSQL, JWT, Zod, automated tests, Unleash feature flags, and a monorepo (pnpm, Turborepo, Docker)."
+          },
+          {
+            "id": "ai-projects-2026",
+            "date": "2026",
+            "category": "project",
+            "title": "AI Agents, RAG, Skills & MCP",
+            "description": "Built hands-on systems including TaskAgent V1/V2 (FastAPI, CrewAI + Gemini, LangGraph + Groq) and FinanceBOT V1/V2 (Telegram, n8n, ChromaDB/RAG, and Ollama/Groq)."
+          },
+          {
+            "id": "formatura-2026",
+            "date": "Aug 2026",
+            "category": "academic",
+            "title": "B.S. in Information Systems Graduation (UFC)",
+            "description": "Officially graduated with a Bachelor of Science in Information Systems from the Federal University of Ceará – Quixadá Campus."
+          },
+          {
+            "id": "eu-2026",
+            "date": "Nov 2026",
+            "category": "award",
+            "title": "Encontros Universitários 2026 — 1st Place (Best Paper)",
+            "description": "1st Place Best Paper in the PET track for 'Sector-based management and outreach at WTISC 2026: Cybersecurity in the AI Era' (Nov 11–13)."
+          }
+        ]
+      },
+      "images": [
+        {
+          "src": "images/2026/tcc2-defesa.png",
+          "alt": {
+            "pt": "Defesa do TCC2 de Elysson Alves por videochamada",
+            "en": "Elysson Alves's senior thesis defense over video call"
+          },
+          "caption": {
+            "pt": "Defesa do TCC2 em janeiro de 2026 — nota máxima.",
+            "en": "Senior thesis (TCC2) defense in January 2026 — top score."
+          }
+        },
+        {
+          "src": "images/2026/wtisc-2026-equipe.png",
+          "alt": {
+            "pt": "Equipe organizadora do XIX WTISC 2026 com camisas pretas",
+            "en": "XIX WTISC 2026 organizing team in black shirts"
+          },
+          "caption": {
+            "pt": "Equipe organizadora do WTISC 2026 — Cibersegurança na Era da IA.",
+            "en": "WTISC 2026 organizing team — Cybersecurity in the AI Era."
+          }
+        },
+        {
+          "src": "images/2026/wtisc-2026-abertura.png",
+          "alt": {
+            "pt": "Elysson discursando no púlpito durante o WTISC 2026",
+            "en": "Elysson speaking at the podium during WTISC 2026"
+          },
+          "caption": {
+            "pt": "Abertura/condução do WTISC 2026 na UFC Quixadá.",
+            "en": "Opening and hosting WTISC 2026 at UFC Quixadá."
+          }
+        },
+        {
+          "src": "images/2026/formatura-ufc-2026.png",
+          "alt": {
+            "pt": "Foto oficial de formatura de Elysson Alves em Sistemas de Informação",
+            "en": "Official graduation photo of Elysson Alves in Information Systems"
+          },
+          "caption": {
+            "pt": "Formatura em Sistemas de Informação — UFC Quixadá (agosto/2026).",
+            "en": "B.S. in Information Systems graduation — UFC Quixadá (August 2026)."
+          }
+        }
+      ]
+    }
+  ]
+}

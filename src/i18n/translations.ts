@@ -2,6 +2,7 @@ export const translations = {
   pt: {
     nav: {
       home: "Início",
+      about: "Sobre mim",
       projects: "Projetos",
       experience: "Trajetória",
       skills: "Habilidades",
@@ -118,6 +119,7 @@ export const translations = {
   en: {
     nav: {
       home: "Home",
+      about: "About me",
       projects: "Projects",
       experience: "Journey",
       skills: "Skills",

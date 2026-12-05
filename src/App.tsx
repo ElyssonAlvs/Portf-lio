@@ -10,6 +10,7 @@ import { Skills } from './components/sections/Skills/Skills'
 import { Publications } from './components/sections/Publications/Publications'
 import { Contact } from './components/sections/Contact/Contact'
 import { ProjectDetail } from './pages/ProjectDetail/ProjectDetail'
+import { AboutPage } from './pages/AboutPage/AboutPage'
 import { ChatWidget } from './components/chat/ChatWidget'
 import { NeuralBackground } from './components/layout/NeuralBackground'
 
@@ -88,6 +89,13 @@ function App() {
       document.title = language === 'pt'
         ? 'Elysson Alves | Engenheiro de Software · Backend & IA'
         : 'Elysson Alves | Software Engineer · Backend & AI'
+    } else if (location.pathname === '/about') {
+      setActiveTab('about')
+      document.title = language === 'pt'
+        ? 'Sobre mim | Elysson Alves'
+        : 'About me | Elysson Alves'
+    } else if (location.pathname.startsWith('/project/')) {
+      setActiveTab('projects')
     }
 
     // Update meta description
@@ -127,6 +135,7 @@ function App() {
       <main className="container flex-grow py-6 md:py-10" style={{ position: 'relative', zIndex: 1 }}>
         <Routes>
           <Route path="/" element={<HomePage setActiveTab={setActiveTab} />} />
+          <Route path="/about" element={<AboutPage />} />
           <Route path="/project/:projectId" element={<ProjectDetail />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>

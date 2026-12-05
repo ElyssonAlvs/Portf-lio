@@ -1,5 +1,5 @@
-import { useEffect, useRef } from 'react';
-import gsap from 'gsap';
+import { Link } from 'react-router-dom';
+import { motion, useReducedMotion, type Variants } from 'framer-motion';
 import { useLanguage } from '../../../contexts/LanguageContext';
 import { translations } from '../../../i18n/translations';
 import { AnimatedSection } from '../../ui/AnimatedSection/AnimatedSection';
@@ -52,25 +52,28 @@ export const Hero = ({ setActiveTab }: HeroProps) => {
   const { language } = useLanguage();
   const tHero = translations[language].hero;
   const tAbout = translations[language].about;
-  const heroRef = useRef<HTMLDivElement>(null);
+  const prefersReducedMotion = useReducedMotion();
 
-  useEffect(() => {
-    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReduced || !heroRef.current) return;
+  const containerVariants: Variants = {
+    hidden: { opacity: prefersReducedMotion ? 1 : 0 },
+    visible: {
+      opacity: 1,
+      transition: prefersReducedMotion
+        ? { duration: 0 }
+        : { staggerChildren: 0.07, delayChildren: 0.04 },
+    },
+  };
 
-    const ctx = gsap.context(() => {
-      gsap.from('.hero-stagger', {
-        y: 18,
-        opacity: 0,
-        duration: 0.55,
-        stagger: 0.07,
-        ease: 'power3.out',
-        clearProps: 'transform'
-      });
-    }, heroRef);
-
-    return () => ctx.revert();
-  }, []);
+  const itemVariants: Variants = {
+    hidden: prefersReducedMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 14 },
+    visible: {
+      opacity: 1,
+      y: 0,
+      transition: prefersReducedMotion
+        ? { duration: 0 }
+        : { duration: 0.45, ease: [0.16, 1, 0.3, 1] },
+    },
+  };
 
   const scrollToSection = (id: string) => {
     const element = document.getElementById(id);
@@ -84,37 +87,60 @@ export const Hero = ({ setActiveTab }: HeroProps) => {
 
   return (
     <AnimatedSection id="hero" className="w-full">
-      <div ref={heroRef} className="pt-4 sm:pt-6 pb-4">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+      <motion.div
+        variants={containerVariants}
+        initial="hidden"
+        animate="visible"
+        className="pt-6 sm:pt-10 pb-6"
+      >
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
           {/* Coluna Esquerda: Neo-Brutalism Técnico */}
           <div className="lg:col-span-7 flex flex-col justify-center text-left">
             {/* Indicador sutil de status */}
-            <div className="hero-stagger font-mono text-xs text-[var(--accent)] font-semibold inline-flex items-center gap-2 mb-3 px-2.5 py-1 border border-[var(--border-strong)] bg-[var(--surface)] rounded-sm w-fit shadow-[3px_3px_0px_var(--border)]">
-              <span className="w-2 h-2 rounded-full bg-[var(--state-verified)] inline-block animate-pulse shrink-0" />
+            <motion.div
+              variants={itemVariants}
+              className="font-mono text-xs text-[var(--accent)] font-semibold inline-flex items-center gap-2 mb-3.5 px-2.5 py-1 border border-[var(--border-strong)] bg-[var(--surface)] rounded-sm w-fit shadow-[3px_3px_0px_var(--border)]"
+            >
+              <span className="w-2 h-2 rounded-full bg-[var(--state-verified)] inline-block animate-pulse motion-reduce:animate-none shrink-0" />
               <span>
                 {language === 'pt'
                   ? 'Disponível para projetos'
                   : 'Available for projects'}
               </span>
-            </div>
+            </motion.div>
 
             {/* Nome */}
-            <h1 className="hero-stagger text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-[var(--text-primary)] font-display mb-2">
+            <motion.h1
+              variants={itemVariants}
+              className="text-4xl sm:text-5xl lg:text-[3.25rem] leading-[1.08] font-extrabold tracking-tight text-[var(--text-primary)] font-display mb-2.5"
+            >
               Elysson Alves
-            </h1>
+            </motion.h1>
 
             {/* Cargo */}
-            <p className="hero-stagger text-base sm:text-lg font-semibold text-[var(--text-secondary)] mb-4">
+            <motion.p
+              variants={itemVariants}
+              className="text-base sm:text-lg font-semibold text-[var(--text-secondary)] mb-4"
+            >
               {tHero.role}
-            </p>
+            </motion.p>
 
             {/* Bio editorial fluida */}
-            <p className="hero-stagger text-sm sm:text-[15px] text-[var(--text-secondary)] leading-relaxed max-w-[66ch] mb-6">
-              {tAbout.bio}
-            </p>
+            <motion.p
+              variants={itemVariants}
+              className="text-sm sm:text-[15px] text-[var(--text-secondary)] leading-relaxed max-w-[62ch] mb-6"
+            >
+              {tAbout.bio}{' '}
+              <Link
+                to="/about"
+                className="inline-flex items-center font-mono text-xs sm:text-[13px] font-bold text-[var(--accent)] hover:text-[var(--accent-hover)] underline underline-offset-4 decoration-2 transition-colors"
+              >
+                {language === 'pt' ? 'sobre mim...' : 'about me...'}
+              </Link>
+            </motion.p>
 
             {/* Ações Neo-Brutalistas */}
-            <div className="hero-stagger flex flex-wrap items-center gap-3">
+            <motion.div variants={itemVariants} className="flex flex-wrap items-center gap-3">
               <Button
                 onClick={() => scrollToSection('projects')}
                 size="sm"
@@ -161,21 +187,28 @@ export const Hero = ({ setActiveTab }: HeroProps) => {
                   <span>{tHero.cta_cv}</span>
                 </a>
               </Button>
-            </div>
+            </motion.div>
           </div>
 
           {/* Coluna Direita: Foto em Moldura Neo-Brutalista */}
-          <div className="hero-stagger lg:col-span-5 flex justify-center lg:justify-end">
+          <motion.div
+            variants={itemVariants}
+            className="lg:col-span-5 flex justify-center lg:justify-end"
+          >
             <div className="relative group">
+              <div
+                aria-hidden="true"
+                className="absolute -inset-6 rounded-full bg-[radial-gradient(circle,var(--accent-glow)_0%,transparent_70%)] pointer-events-none opacity-80 group-hover:opacity-100 transition-opacity duration-300"
+              />
               <img
                 src={elyssonImg}
                 alt="Elysson Alves"
-                className="relative w-60 h-60 sm:w-72 sm:h-72 lg:w-[290px] lg:h-[290px] rounded-sm object-cover border-2 border-[var(--border-strong)] shadow-[6px_6px_0px_var(--accent)] group-hover:-translate-x-1 group-hover:-translate-y-1 group-hover:shadow-[9px_9px_0px_var(--accent)] transition-all duration-200"
+                className="relative w-64 h-64 sm:w-80 sm:h-80 lg:w-[330px] lg:h-[330px] xl:w-[356px] xl:h-[356px] rounded-sm object-cover object-[center_20%] border-2 border-[var(--border-strong)] shadow-[7px_7px_0px_var(--accent)] group-hover:-translate-x-1 group-hover:-translate-y-1 group-hover:shadow-[10px_10px_0px_var(--accent)] transition-all duration-200 motion-reduce:transition-none motion-reduce:transform-none"
               />
             </div>
-          </div>
+          </motion.div>
         </div>
-      </div>
+      </motion.div>
     </AnimatedSection>
   );
 };

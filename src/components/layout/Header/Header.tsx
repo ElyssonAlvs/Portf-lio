@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
+import { motion, useReducedMotion } from 'framer-motion';
 import { useTheme } from '../../../contexts/ThemeContext';
 import { useLanguage } from '../../../contexts/LanguageContext';
 import { translations } from '../../../i18n/translations';
@@ -61,6 +62,7 @@ export const Header = ({ activeTab, setActiveTab }: HeaderProps) => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const navigate = useNavigate();
   const location = useLocation();
+  const prefersReducedMotion = useReducedMotion();
 
   const t = translations[language].nav;
 
@@ -77,8 +79,9 @@ export const Header = ({ activeTab, setActiveTab }: HeaderProps) => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const navItems = [
+  const navItems: Array<{ id: string; sectionId?: string; route?: string; label: string }> = [
     { id: 'home', sectionId: 'hero', label: t.home },
+    { id: 'about', route: '/about', label: t.about },
     { id: 'projects', sectionId: 'projects', label: t.projects },
     { id: 'experience', sectionId: 'experience', label: t.experience },
     { id: 'skills', sectionId: 'skills', label: t.skills },
@@ -86,14 +89,22 @@ export const Header = ({ activeTab, setActiveTab }: HeaderProps) => {
     { id: 'contact', sectionId: 'contact', label: t.contact }
   ];
 
-  const handleNavClick = (tabId: string, sectionId: string) => {
-    setActiveTab(tabId);
+  const handleNavClick = (item: { id: string; sectionId?: string; route?: string }) => {
+    setActiveTab(item.id);
     setIsMenuOpen(false);
+
+    if (item.route) {
+      navigate(item.route);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+
+    const sectionId = item.sectionId ?? item.id;
 
     if (location.pathname !== '/') {
       navigate('/');
       setTimeout(() => {
-        if (tabId === 'home') {
+        if (item.id === 'home') {
           window.scrollTo({ top: 0, behavior: 'smooth' });
         } else {
           const element = document.getElementById(sectionId);
@@ -105,7 +116,7 @@ export const Header = ({ activeTab, setActiveTab }: HeaderProps) => {
       return;
     }
 
-    if (tabId === 'home') {
+    if (item.id === 'home') {
       const heroElement = document.getElementById('hero') || document.getElementById('home');
       if (heroElement) {
         heroElement.scrollIntoView({ behavior: 'smooth' });
@@ -142,9 +153,20 @@ export const Header = ({ activeTab, setActiveTab }: HeaderProps) => {
             <button
               key={item.id}
               className={`${styles.navLink} ${activeTab === item.id ? styles.active : ''}`}
-              onClick={() => handleNavClick(item.id, item.sectionId)}
+              onClick={() => handleNavClick(item)}
             >
-              {item.label}
+              <span>{item.label}</span>
+              {activeTab === item.id && (
+                <motion.span
+                  layoutId="header-active-indicator"
+                  className={styles.activeIndicator}
+                  transition={
+                    prefersReducedMotion
+                      ? { duration: 0 }
+                      : { type: 'spring', stiffness: 420, damping: 34 }
+                  }
+                />
+              )}
             </button>
           ))}
         </nav>

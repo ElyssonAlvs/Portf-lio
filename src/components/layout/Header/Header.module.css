@@ -52,10 +52,11 @@
 }
 
 .navLink {
+  position: relative;
   color: var(--text-muted);
   font-family: var(--font-mono);
   font-size: 13px;
-  padding: 4px 10px;
+  padding: 5px 10px;
   border-radius: 4px;
   background: none;
   border: none;
@@ -78,17 +79,16 @@
   font-weight: 700;
   background: none;
   border: none;
-  position: relative;
 }
 
-.navLink.active::after {
-  content: '';
+.activeIndicator {
   position: absolute;
   bottom: 0;
   left: 10px;
   right: 10px;
-  height: 1.5px;
+  height: 2px;
   background-color: var(--accent);
+  border-radius: 1px;
 }
 
 .logo:focus-visible,

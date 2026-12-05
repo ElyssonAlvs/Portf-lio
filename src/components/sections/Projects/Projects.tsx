@@ -93,6 +93,26 @@ export const Projects = () => {
           );
         })}
       </div>
+
+      {/* CTA para mais projetos no GitHub */}
+      <div className="mt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border border-[var(--border-strong)] bg-[var(--surface)] rounded-sm px-4 py-3 shadow-[3px_3px_0px_var(--border)]">
+        <p className="text-xs sm:text-sm text-[var(--text-secondary)]">
+          {language === 'pt'
+            ? 'Quer explorar mais projetos, APIs e experimentos?'
+            : 'Want to explore more projects, APIs, and experiments?'}
+        </p>
+        <a
+          href="https://github.com/ElyssonAlvs"
+          target="_blank"
+          rel="noreferrer"
+          className="inline-flex items-center gap-2 font-mono text-xs font-bold px-3.5 py-2 rounded-sm border border-[var(--border-strong)] bg-[var(--surface-inset)] text-[var(--accent)] hover:border-[var(--accent)] hover:shadow-[3px_3px_0px_var(--accent)] hover:-translate-x-0.5 hover:-translate-y-0.5 transition-all duration-150 w-fit shrink-0"
+        >
+          <span>
+            {language === 'pt' ? 'Visitar GitHub completo' : 'Visit full GitHub'}
+          </span>
+          <ExternalIcon />
+        </a>
+      </div>
     </AnimatedSection>
   );
 };
