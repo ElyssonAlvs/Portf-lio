@@ -451,7 +451,8 @@ export const ChatWidget: React.FC = () => {
 
           {/* Área de Mensagens com scroll automático suave */}
           <div
-            className="flex-1 overflow-y-auto [overflow-x:clip] p-4 space-y-3.5 text-neutral-800 dark:text-neutral-200"
+            data-lenis-prevent
+            className="flex-1 overflow-y-auto overscroll-contain [overflow-x:clip] p-4 space-y-3.5 text-neutral-800 dark:text-neutral-200"
             aria-live="polite"
           >
             {messages.map((message) => (
