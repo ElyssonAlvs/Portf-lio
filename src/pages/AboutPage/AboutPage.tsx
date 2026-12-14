@@ -4,9 +4,7 @@ import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { useLanguage } from '../../contexts/LanguageContext';
 import {
   aboutData,
-  categoryLabels,
   type AboutImage,
-  type MilestoneCategory,
 } from '../../data/about';
 
 const ArrowLeftIcon = () => (
@@ -58,16 +56,6 @@ const ChevronIcon = ({ direction }: { direction: 'left' | 'right' }) => (
   </svg>
 );
 
-const getCategoryBadgeClass = (category: MilestoneCategory): string => {
-  if (category === 'award') {
-    return 'border-[var(--state-verified)] text-[var(--state-verified)] bg-[var(--surface-inset)]';
-  }
-  if (category === 'work' || category === 'project') {
-    return 'border-[var(--accent)] text-[var(--accent)] bg-[var(--surface-inset)]';
-  }
-  return 'border-[var(--border)] text-[var(--text-muted)] bg-[var(--surface-inset)]';
-};
-
 interface LightboxState {
   images: AboutImage[];
   index: number;
@@ -81,27 +69,8 @@ export const AboutPage = () => {
   const prefersReducedMotion = useReducedMotion();
 
   const [activeYear, setActiveYear] = useState<string>(aboutData.timeline[0]?.year ?? '2022');
-  const [selectedCategory, setSelectedCategory] = useState<MilestoneCategory | 'all'>('all');
   const [copiedEmail, setCopiedEmail] = useState<string | null>(null);
   const [lightbox, setLightbox] = useState<LightboxState | null>(null);
-
-  const availableCategories = Array.from(
-    new Set(
-      aboutData.timeline.flatMap((entry) =>
-        entry.pt.milestones.map((m) => m.category)
-      )
-    )
-  );
-
-  const filteredTimeline = aboutData.timeline
-    .map((entry) => ({
-      ...entry,
-      milestonesForLang:
-        selectedCategory === 'all'
-          ? entry[language].milestones
-          : entry[language].milestones.filter((m) => m.category === selectedCategory),
-    }))
-    .filter((entry) => selectedCategory === 'all' || entry.milestonesForLang.length > 0);
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'auto' });
@@ -283,88 +252,53 @@ export const AboutPage = () => {
           </div>
         </div>
 
-        {/* Sticky Year Selector + Category Filters */}
-        <div className="sticky top-[68px] z-20 mb-8 space-y-2">
-          <nav
-            aria-label={language === 'pt' ? 'Navegação por ano' : 'Timeline year navigation'}
-            className="py-2.5 px-3 rounded-sm border border-[var(--border-strong)] bg-[var(--surface)] shadow-[4px_4px_0px_var(--border)] flex flex-wrap items-center gap-2"
-          >
-            <span className="font-mono text-[11px] text-[var(--text-muted)] uppercase tracking-wider px-1 shrink-0">
-              {language === 'pt' ? 'Ano:' : 'Year:'}
-            </span>
-            {filteredTimeline.map((entry) => {
-              const isActive = activeYear === entry.year;
-              return (
-                <button
-                  key={entry.year}
-                  type="button"
-                  onClick={() => scrollToYear(entry.year)}
-                  className={`relative font-mono text-xs font-bold px-3 py-1 rounded-sm border transition-colors duration-150 cursor-pointer shrink-0 ${
-                    isActive
-                      ? 'text-[#09090b] border-[var(--border-strong)] shadow-[2px_2px_0px_var(--border-strong)]'
-                      : 'bg-[var(--surface-inset)] text-[var(--text-secondary)] border-[var(--border)] hover:border-[var(--accent)] hover:text-[var(--text-primary)]'
-                  }`}
-                >
-                  {isActive && (
-                    <motion.span
-                      layoutId="about-active-year"
-                      className="absolute inset-0 bg-[var(--accent)] rounded-sm -z-0"
-                      transition={
-                        prefersReducedMotion
-                          ? { duration: 0 }
-                          : { type: 'spring', stiffness: 420, damping: 32 }
-                      }
-                    />
-                  )}
-                  <span className="relative z-10">{entry.year}</span>
-                </button>
-              );
-            })}
-          </nav>
-
-          {/* Category Filter Chips */}
-          <div
-            role="group"
-            aria-label={language === 'pt' ? 'Filtrar marcos por categoria' : 'Filter milestones by category'}
-            className="flex flex-wrap items-center gap-1.5 px-1"
-          >
-            <button
-              type="button"
-              onClick={() => setSelectedCategory('all')}
-              className={`font-mono text-[11px] px-2.5 py-1 rounded-sm border transition-colors cursor-pointer ${
-                selectedCategory === 'all'
-                  ? 'bg-[var(--surface)] border-[var(--accent)] text-[var(--accent)] font-bold'
-                  : 'bg-[var(--surface-inset)] border-[var(--border)] text-[var(--text-muted)] hover:text-[var(--text-primary)]'
-              }`}
-            >
-              {language === 'pt' ? 'Todos' : 'All'}
-            </button>
-            {availableCategories.map((cat) => {
-              const active = selectedCategory === cat;
-              return (
-                <button
-                  key={cat}
-                  type="button"
-                  onClick={() => setSelectedCategory(cat)}
-                  className={`font-mono text-[11px] px-2.5 py-1 rounded-sm border transition-colors cursor-pointer ${
-                    active
-                      ? 'bg-[var(--surface)] border-[var(--accent)] text-[var(--accent)] font-bold'
-                      : 'bg-[var(--surface-inset)] border-[var(--border)] text-[var(--text-muted)] hover:text-[var(--text-primary)]'
-                  }`}
-                >
-                  {categoryLabels[cat][language]}
-                </button>
-              );
-            })}
-          </div>
-        </div>
+        {/* Sticky Year Selector */}
+        <nav
+          aria-label={language === 'pt' ? 'Navegação por ano' : 'Timeline year navigation'}
+          className="sticky top-[68px] z-20 mb-8 py-2.5 px-3 rounded-sm border border-[var(--border-strong)] bg-[var(--surface)] shadow-[4px_4px_0px_var(--border)] flex flex-wrap items-center gap-2"
+        >
+          <span className="font-mono text-[11px] text-[var(--text-muted)] uppercase tracking-wider px-1 shrink-0">
+            {language === 'pt' ? 'Ano:' : 'Year:'}
+          </span>
+          {aboutData.timeline.map((entry) => {
+            const isActive = activeYear === entry.year;
+            return (
+              <button
+                key={entry.year}
+                type="button"
+                onClick={() => scrollToYear(entry.year)}
+                className={`relative font-mono text-xs font-bold px-3 py-1 rounded-sm border transition-colors duration-150 cursor-pointer shrink-0 ${
+                  isActive
+                    ? 'text-[#09090b] border-[var(--border-strong)] shadow-[2px_2px_0px_var(--border-strong)]'
+                    : 'bg-[var(--surface-inset)] text-[var(--text-secondary)] border-[var(--border)] hover:border-[var(--accent)] hover:text-[var(--text-primary)]'
+                }`}
+              >
+                {isActive && (
+                  <motion.span
+                    layoutId="about-active-year"
+                    className="absolute inset-0 bg-[var(--accent)] rounded-sm -z-0"
+                    transition={
+                      prefersReducedMotion
+                        ? { duration: 0 }
+                        : { type: 'spring', stiffness: 420, damping: 32 }
+                    }
+                  />
+                )}
+                <span className="relative z-10">{entry.year}</span>
+              </button>
+            );
+          })}
+        </nav>
 
         {/* Timeline Spine & Year Articles */}
         <div className="relative pl-4 sm:pl-8 border-l-2 border-[var(--border-strong)] space-y-12">
-          {filteredTimeline.map((entry) => {
+          {aboutData.timeline.map((entry) => {
             const locale = entry[language];
-            const milestones = entry.milestonesForLang;
-            const hasImages = entry.images.length > 0 && selectedCategory === 'all';
+            const paragraphs =
+              locale.narrative && locale.narrative.length > 0
+                ? locale.narrative
+                : [locale.summary];
+            const hasImages = entry.images.length > 0;
 
             return (
               <motion.article
@@ -389,7 +323,7 @@ export const AboutPage = () => {
 
                 {/* Year Header */}
                 <div className="mb-5">
-                  <div className="inline-flex items-center gap-2.5 mb-2">
+                  <div className="inline-flex items-center gap-2.5 mb-3">
                     <span className="font-mono text-sm sm:text-base font-extrabold px-2.5 py-0.5 rounded-sm bg-[var(--surface)] border-2 border-[var(--border-strong)] text-[var(--accent)] shadow-[3px_3px_0px_var(--border)]">
                       {entry.year}
                     </span>
@@ -397,45 +331,17 @@ export const AboutPage = () => {
                       {locale.headline}
                     </h3>
                   </div>
-                  <p className="text-sm text-[var(--text-secondary)] leading-relaxed max-w-[74ch]">
-                    {locale.summary}
-                  </p>
-                </div>
 
-                {/* Year Content: 2-col Milestones + Compact Photo Strip */}
-                <div className="space-y-6">
-                  {/* Milestones Grid */}
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
-                    {milestones.map((item) => (
-                      <motion.div
-                        key={item.id}
-                        whileHover={prefersReducedMotion ? undefined : { y: -2 }}
-                        transition={{ duration: 0.15 }}
-                        className="border border-[var(--border-strong)] bg-[var(--surface)] rounded-sm p-4 shadow-[3px_3px_0px_var(--border)] hover:border-[var(--accent)] hover:shadow-[4px_4px_0px_var(--accent)] transition-colors flex flex-col justify-between"
-                      >
-                        <div>
-                          <div className="flex flex-wrap items-center justify-between gap-2 mb-1.5">
-                            <span className="font-mono text-[11px] font-bold text-[var(--accent)]">
-                              {item.date}
-                            </span>
-                            <span
-                              className={`font-mono text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-sm border ${getCategoryBadgeClass(
-                                item.category
-                              )}`}
-                            >
-                              {categoryLabels[item.category][language]}
-                            </span>
-                          </div>
-                          <h4 className="text-sm sm:text-[15px] font-bold text-[var(--text-primary)] mb-1">
-                            {item.title}
-                          </h4>
-                          <p className="text-xs sm:text-[13px] text-[var(--text-secondary)] leading-relaxed">
-                            {item.description}
-                          </p>
-                        </div>
-                      </motion.div>
+                  {/* Running Narrative Prose */}
+                  <div className="border border-[var(--border-strong)] bg-[var(--surface)] rounded-sm p-4 sm:p-5 shadow-[3px_3px_0px_var(--border)] space-y-3.5 text-sm sm:text-[15px] text-[var(--text-secondary)] leading-relaxed max-w-[76ch]">
+                    {paragraphs.map((paragraph, idx) => (
+                      <p key={idx}>{paragraph}</p>
                     ))}
                   </div>
+                </div>
+
+                {/* Year Content: Compact Photo Strip */}
+                <div className="space-y-6">
 
                   {/* Compact Photo Mosaic */}
                   {hasImages && (

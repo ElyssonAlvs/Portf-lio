@@ -33,6 +33,7 @@ export interface AboutImage {
 export interface AboutYearLocale {
   headline: string;
   summary: string;
+  narrative?: string[];
   milestones: AboutMilestone[];
 }
 

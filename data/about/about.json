@@ -48,6 +48,9 @@
       "year": "2022",
       "pt": {
         "headline": "O início em Quixadá",
+        "narrative": [
+          "Em 2022 fui aprovado em Sistemas de Informação na Universidade Federal do Ceará (UFC), Campus Quixadá, no coração do Sertão Central. A escolha pelo curso veio durante a pandemia, quando percebi que minha vontade de organizar processos e entender como empresas funcionam se conectava perfeitamente com a grade de SI, que une tecnologia, engenharia de software e gestão."
+        ],
         "summary": "Aprovado em Sistemas de Informação na UFC – Campus Quixadá, no coração do Sertão Central. A escolha nasceu durante a pandemia pela vontade de unir tecnologia com organização, administração e gestão de processos.",
         "milestones": [
           {
@@ -61,6 +64,9 @@
       },
       "en": {
         "headline": "Starting out in Quixadá",
+        "narrative": [
+          "In 2022, I was admitted to Information Systems at the Federal University of Ceará (UFC), Quixadá Campus, in Ceará's Sertão Central. The decision came during the pandemic, when I realized my drive to organize processes and understand how organizations operate aligned naturally with a curriculum bridging software engineering and management."
+        ],
         "summary": "Admitted to Information Systems at UFC – Quixadá Campus, in Ceará's Sertão Central. The choice grew during the pandemic from a desire to connect technology with organization, business management, and processes.",
         "milestones": [
           {
@@ -101,6 +107,9 @@
       "year": "2023",
       "pt": {
         "headline": "Primeiros passos na pesquisa",
+        "narrative": [
+          "Foi um ano mais discreto, mas marcante pelo meu primeiro contato com a pesquisa acadêmica. Nos Encontros Universitários de 2023, apresentei oralmente o trabalho de Iniciação Científica \"Um estudo sobre grupos de 'Fake News' nas Universidades públicas federais cearenses com a ilusão do anonimato\", sob orientação do professor João Ferreira de Lavor, analisando ética digital e o Projeto de Lei nº 2630/2020."
+        ],
         "summary": "Ano mais discreto, mas marcante pelo primeiro contato com iniciação científica e apresentação oral nos Encontros Universitários.",
         "milestones": [
           {
@@ -114,6 +123,9 @@
       },
       "en": {
         "headline": "First steps in research",
+        "narrative": [
+          "It was a quieter year, yet memorable for my first hands-on experience in academic research. At UFC's Encontros Universitários 2023, I gave an oral presentation on an undergraduate research study examining 'Fake News' groups and online anonymity across federal universities in Ceará (advised by Prof. João Ferreira de Lavor), connecting digital ethics to Brazil's Bill 2630/2020."
+        ],
         "summary": "A quieter year, yet notable for my first undergraduate research project and oral presentation at UFC's Encontros Universitários.",
         "milestones": [
           {
@@ -131,6 +143,10 @@
       "year": "2024",
       "pt": {
         "headline": "Entrada no PET-SI e o desafio do WTISC",
+        "narrative": [
+          "Em março de 2024 conquistei o 1º lugar na seleção de bolsistas do PET-SI (Programa de Educação Tutorial de Sistemas de Informação), entrando com a proposta do projeto de ensino PET BI, voltado a Business Intelligence e Power BI. Foi um ano de muita exigência técnica nas disciplinas, com provas finais difíceis, mas sem nenhuma reprovação.",
+          "Dentro do programa, assumi a gerência de finanças em novembro (cargo que exerci até agosto de 2025), cuidando do fluxo de caixa e dos balanços semestrais. Após o retorno da greve universitária, enfrentamos o desafio de organizar o XVII WTISC (com o tema Indústria 5.0) em menos de dois meses — evento que reuniu mais de 500 pessoas e no qual atuei na produção audiovisual, streaming e som ambiente, além de estrear nos Encontros Universitários 2024 com um trabalho sobre Análise de Dados com Python."
+        ],
         "summary": "Ano de amadurecimento acadêmico e de liderança: aprovação em 1º lugar no PET-SI, gestão financeira, superação de disciplinas difíceis sem reprovações e organização do XVII WTISC em menos de dois meses após a greve.",
         "milestones": [
           {
@@ -165,6 +181,10 @@
       },
       "en": {
         "headline": "Joining PET-SI & the WTISC challenge",
+        "narrative": [
+          "In March 2024, I ranked 1st in the PET-SI (Information Systems Tutorial Education Program) selection with the PET BI teaching proposal focused on Business Intelligence and Power BI. It was an intense academic year with demanding courses and final exams, all passed without a single failure.",
+          "Within the program, I stepped in as Finance Manager in November (through August 2025), overseeing cash flow and semi-annual reports. After the university strike ended, our team pulled off XVII WTISC (themed Industry 5.0) in under two months—reaching over 500 attendees—where I ran audiovisual production, livestreams, and live sound, while also presenting on Data Analysis with Python at Encontros Universitários 2024."
+        ],
         "summary": "A year of academic resilience and leadership: ranked 1st in the PET-SI selection, stepped into financial management, passed tough courses without failing any, and helped pull off XVII WTISC in under two months after a university strike.",
         "milestones": [
           {
@@ -259,6 +279,11 @@
       "year": "2025",
       "pt": {
         "headline": "Ano divisor de águas: congressos, dados, gestão e estágio",
+        "narrative": [
+          "2025 foi uma verdadeira montanha-russa e um divisor de águas na minha formação. Logo no início do ano assumi como Conselheiro na Avante Tech Jr. (empresa júnior do campus), atuando em governança e compliance, e em junho integrei a gerência geral do XVIII WTISC (Carreiras Tech), estruturando o evento em 10 setores colaborativos com mais de 300 inscritos. Em agosto, passei a atuar como Gerente de Projetos no PET-SI.",
+          "Na pesquisa, levei dois artigos completos ao 45º CSBC em Maceió-AL (julho), apresentei no XXIV ENEPET em Fortaleza fazendo parte da comissão de comunicação (setembro, mesmo mês em que ajudei a organizar a 1ª fase da Maratona SBC) e apresentei no WESAAC / SBBD & BRACIS 2025 um estudo unindo Scrum, n8n e Sistemas Multiagentes — eleito Top 3 Melhores Trabalhos de Graduação com convite para versão estendida na REIC.",
+          "Também tirei do papel o projeto de ensino PET BI em parceria com a disciplina de Gestão da Informação e do Conhecimento, iniciei meu Estágio I no NPI/UFC desenvolvendo módulos do Prontuário Odontológico em Java/Spring Boot e Vue.js, avancei no TCC 1 sobre BPM e fechei o ano nos Encontros Universitários 2025 conquistando o 1º Lugar (Best Paper) em coautoria no trabalho sobre a Maratona MFUP."
+        ],
         "summary": "Uma verdadeira montanha-russa de entregas: conselheiro na Avante Tech Jr., gerência geral do WTISC 2025, publicações no CSBC, ENEPET e WESAAC (Top 3), execução do PET BI, Estágio I no NPI e Best Paper nos EUs 2025.",
         "milestones": [
           {
@@ -335,6 +360,11 @@
       },
       "en": {
         "headline": "A watershed year: conferences, data, leadership & internship",
+        "narrative": [
+          "2025 was a true rollercoaster and a turning point in my journey. Early in the year I joined Avante Tech Jr. (the campus junior enterprise) as a Board Advisor on governance and compliance, and in June I co-managed XVIII WTISC (Tech Careers), organizing the event across 10 collaborative sectors with 300+ registrants. By August, I stepped up as Project Manager at PET-SI.",
+          "On the research front, I co-authored two full papers at the 45th CSBC in Maceió-AL (July), presented at XXIV ENEPET in Fortaleza while serving on the communications committee (September, alongside helping organize the 1st phase of the SBC Programming Marathon), and presented our Scrum + n8n Multi-Agent Systems paper at WESAAC / SBBD & BRACIS 2025—selected Top 3 Undergraduate Papers with an invitation for an extended REIC journal publication.",
+          "I also finally taught the PET BI Power BI course in partnership with Information & Knowledge Management, started Internship I at NPI/UFC building the Dental EHR system with Java/Spring Boot and Vue.js, kicked off my thesis (TCC 1) on BPM, and closed the year winning 1st Place (Best Paper) at Encontros Universitários 2025."
+        ],
         "summary": "A true rollercoaster of milestones: Board Advisor at Avante Tech Jr., general management of WTISC 2025, papers at CSBC, ENEPET, and WESAAC (Top 3), teaching PET BI, Internship I at NPI, and Best Paper at EUs 2025.",
         "milestones": [
           {
@@ -548,6 +578,11 @@
       "year": "2026",
       "pt": {
         "headline": "Conclusão de ciclo, SpeedMed e imersão em Agentes de IA",
+        "narrative": [
+          "Comecei 2026 defendendo meu TCC2 com nota máxima em 21 de janeiro, sobre Mapeamento de Processos e BPM no desenvolvimento de software. No primeiro semestre, concluí meu Estágio II no NPI/UFC entregando a plataforma do Plano de Desenvolvimento Institucional (PDI) em Java/Spring Boot e Vue.js, publiquei a versão estendida do nosso artigo de Sistemas Multiagentes na REIC/SBC (abril) e, como Coordenador Geral do PET-SI, liderei o XIX WTISC (maio) com o tema Cibersegurança na Era da IA.",
+          "Em maio também iniciei como Desenvolvedor BackEnd voluntário na SpeedMed, atuando em um SaaS médico com NestJS, Prisma, PostgreSQL, Docker, testes automatizados e arquitetura monorepo, enquanto construía projetos práticos com Agentes de IA, RAG e MCP (como o TaskAgent V1/V2 e o FinanceBOT V1/V2). Em agosto colação de grau oficial como Bacharel em Sistemas de Informação e, em novembro, mais um 1º Lugar (Best Paper) nos Encontros Universitários 2026.",
+          "Atualmente sigo atuando de forma voluntária na SpeedMed, buscando uma oportunidade profissional na área de Desenvolvimento BackEnd / IA e me preparando para ingressar no mestrado para aprofundar minha capacitação acadêmica e técnica."
+        ],
         "summary": "Defesa do TCC2 com nota máxima, Coordenação Geral do PET-SI, WTISC 2026 sobre Cibersegurança, Estágio II no NPI (sistema PDI), publicação na REIC, atuação voluntária como BackEnd na SpeedMed, projetos com Agentes de IA/RAG, Best Paper nos EUs 2026 e formatura. Atualmente sigo voluntário na SpeedMed enquanto busco oportunidade no mercado e ingresso no mestrado.",
         "milestones": [
           {
@@ -610,6 +645,11 @@
       },
       "en": {
         "headline": "Graduation, SpeedMed & deep dive into AI Agents",
+        "narrative": [
+          "I kicked off 2026 by defending my senior thesis (TCC2) with a perfect score on January 21, focusing on Process Mapping and BPM in software development. During the first half of the year, I completed Internship II at NPI/UFC delivering the Institutional Development Plan (PDI) platform with Java/Spring Boot and Vue.js, published our extended Multi-Agent Systems paper in REIC/SBC (April), and led XIX WTISC (May) on Cybersecurity in the AI Era as PET-SI General Coordinator.",
+          "In May, I also joined SpeedMed as a volunteer Backend Developer working on a healthcare SaaS using NestJS, Prisma, PostgreSQL, Docker, automated tests, and a monorepo setup, while building hands-on AI Agent, RAG, and MCP projects (such as TaskAgent V1/V2 and FinanceBOT V1/V2). In August I officially graduated with a B.S. in Information Systems, and in November earned another 1st Place (Best Paper) at Encontros Universitários 2026.",
+          "I am currently continuing as a volunteer Backend Developer at SpeedMed while seeking a full-time engineering role in Backend / AI and preparing for a Master's degree to further grow academically and technically."
+        ],
         "summary": "Defended my senior thesis with a perfect score, served as PET-SI General Coordinator, delivered WTISC 2026 on Cybersecurity, completed Internship II at NPI (PDI platform), published in REIC, joined SpeedMed as a volunteer Backend Developer, built AI Agent/RAG systems, won Best Paper at EUs 2026, and graduated. Currently continuing as a volunteer at SpeedMed while seeking a market role and preparing for a Master's degree.",
         "milestones": [
           {
