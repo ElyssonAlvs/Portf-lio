@@ -165,7 +165,7 @@ export const ProjectDetail = () => {
             size="sm"
             className="h-9 px-3 rounded-sm border-[1.5px] border-[var(--border-strong)] bg-[var(--surface)] text-[var(--text-primary)] shadow-[3px_3px_0px_var(--border)] hover:border-[var(--accent)] hover:shadow-[4px_4px_0px_var(--accent)] font-mono text-xs gap-1.5 transition-all"
           >
-            <a href={project.url} target="_blank" rel="noreferrer">
+            <a href={project.url} target="_blank" rel="noopener noreferrer">
               <span>{t.github_repo}</span>
               <ExternalIcon />
             </a>

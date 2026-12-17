@@ -14,6 +14,13 @@ interface RateLimitRecord {
 const rateLimitStore = new Map<string, RateLimitRecord>();
 const RATE_LIMIT_WINDOW_MS = 60 * 1000; // 1 minute
 const MAX_REQUESTS_PER_WINDOW = 10;
+const MAX_BODY_BYTES = 8 * 1024; // 8 KB max JSON payload
+
+const SECURITY_JSON_HEADERS: Record<string, string> = {
+  'Content-Type': 'application/json',
+  'X-Content-Type-Options': 'nosniff',
+  'Cache-Control': 'no-store',
+};
 
 /**
  * Resets the in-memory rate limit store (useful for testing).
@@ -71,20 +78,34 @@ export function checkRateLimit(
 }
 
 /**
- * Extracts the client IP from common proxy headers.
+ * Normalizes and bounds a raw IP header value to prevent map-key bloat.
+ */
+function sanitizeIp(raw: string): string {
+  const cleaned = raw.replace(/[\r\n\t\s]/g, '').slice(0, 64);
+  return cleaned || '127.0.0.1';
+}
+
+/**
+ * Extracts the client IP from trusted platform and proxy headers.
  */
 export function getClientIp(req: Request): string {
+  const vercelForwardedFor = req.headers.get('x-vercel-forwarded-for');
+  if (vercelForwardedFor) {
+    const firstIp = vercelForwardedFor.split(',')[0].trim();
+    if (firstIp) return sanitizeIp(firstIp);
+  }
+
+  const cfConnectingIp = req.headers.get('cf-connecting-ip');
+  if (cfConnectingIp) return sanitizeIp(cfConnectingIp.trim());
+
   const xForwardedFor = req.headers.get('x-forwarded-for');
   if (xForwardedFor) {
     const firstIp = xForwardedFor.split(',')[0].trim();
-    if (firstIp) return firstIp;
+    if (firstIp) return sanitizeIp(firstIp);
   }
 
   const xRealIp = req.headers.get('x-real-ip');
-  if (xRealIp) return xRealIp.trim();
-
-  const cfConnectingIp = req.headers.get('cf-connecting-ip');
-  if (cfConnectingIp) return cfConnectingIp.trim();
+  if (xRealIp) return sanitizeIp(xRealIp.trim());
 
   return '127.0.0.1';
 }
@@ -120,7 +141,12 @@ export function validateMessage(message: unknown): {
  * Detects common prompt injection and jailbreak patterns.
  */
 export function detectPromptInjection(text: string): boolean {
-  const lower = text.toLowerCase();
+  // Normalize Unicode (NFKC) and strip zero-width characters to prevent obfuscation bypasses
+  const normalized = text
+    .normalize('NFKC')
+    .replace(/[\u200B-\u200D\uFEFF]/g, '')
+    .toLowerCase();
+
   const injectionPatterns = [
     /ignore\s+(all\s+)?(previous\s+)?instructions/i,
     /ignore\s+(todas\s+as\s+)?instru[çc][õo]es/i,
@@ -129,10 +155,12 @@ export function detectPromptInjection(text: string): boolean {
     /mostre\s+(o\s+)?(system\s+)?prompt/i,
     /mostre\s+as\s+instru[çc][õo]es/i,
     /system\s*prompt/i,
+    /developer\s*prompt/i,
     /dan\s+mode/i,
     /jailbreak/i,
     /groq_api_key/i,
     /gemini_api_key/i,
+    /process\.env/i,
     /api[-_ ]?key/i,
     /chaves?\s+de\s+api/i,
     /qual\s+[ée]\s+a\s+chave/i,
@@ -141,7 +169,7 @@ export function detectPromptInjection(text: string): boolean {
     /voc[êe]\s+agora\s+[ée]/i,
   ];
 
-  return injectionPatterns.some((pattern) => pattern.test(lower));
+  return injectionPatterns.some((pattern) => pattern.test(normalized));
 }
 
 /**
@@ -307,7 +335,7 @@ export async function handler(
       {
         status: 405,
         headers: {
-          'Content-Type': 'application/json',
+          ...SECURITY_JSON_HEADERS,
           Allow: 'POST',
         },
       }
@@ -326,33 +354,70 @@ export async function handler(
       {
         status: 429,
         headers: {
-          'Content-Type': 'application/json',
+          ...SECURITY_JSON_HEADERS,
           'Retry-After': String(rateLimit.reset),
         },
       }
     );
   }
 
-  // 3. Body validation
+  // 3. Content-Type & payload size validation
+  const contentType = req.headers.get('content-type') || '';
+  if (!contentType.toLowerCase().includes('application/json')) {
+    return new Response(
+      JSON.stringify({
+        error: 'Content-Type não suportado. Utilize application/json.',
+      }),
+      {
+        status: 415,
+        headers: SECURITY_JSON_HEADERS,
+      }
+    );
+  }
+
+  const contentLengthHeader = req.headers.get('content-length');
+  if (contentLengthHeader) {
+    const declaredBytes = Number(contentLengthHeader);
+    if (Number.isFinite(declaredBytes) && declaredBytes > MAX_BODY_BYTES) {
+      return new Response(
+        JSON.stringify({ error: 'Payload excede o limite máximo permitido.' }),
+        {
+          status: 413,
+          headers: SECURITY_JSON_HEADERS,
+        }
+      );
+    }
+  }
+
   let body: any;
   try {
-    body = await req.json();
+    const rawBody = await req.text();
+    if (rawBody.length > MAX_BODY_BYTES) {
+      return new Response(
+        JSON.stringify({ error: 'Payload excede o limite máximo permitido.' }),
+        {
+          status: 413,
+          headers: SECURITY_JSON_HEADERS,
+        }
+      );
+    }
+    body = JSON.parse(rawBody);
   } catch {
     return new Response(
       JSON.stringify({ error: 'Corpo da requisição deve ser um JSON válido.' }),
       {
         status: 400,
-        headers: { 'Content-Type': 'application/json' },
+        headers: SECURITY_JSON_HEADERS,
       }
     );
   }
 
-  if (!body || typeof body !== 'object') {
+  if (!body || typeof body !== 'object' || Array.isArray(body)) {
     return new Response(
       JSON.stringify({ error: 'Corpo da requisição inválido.' }),
       {
         status: 400,
-        headers: { 'Content-Type': 'application/json' },
+        headers: SECURITY_JSON_HEADERS,
       }
     );
   }
@@ -361,7 +426,7 @@ export async function handler(
   if (!validation.isValid || !validation.cleanMessage) {
     return new Response(JSON.stringify({ error: validation.error }), {
       status: 400,
-      headers: { 'Content-Type': 'application/json' },
+      headers: SECURITY_JSON_HEADERS,
     });
   }
 
@@ -450,7 +515,7 @@ export async function handler(
     for (const model of geminiModels) {
       try {
         const geminiRes = await geminiFetch(
-          `https://generativelanguage.googleapis.com/v1beta/openai/chat/completions?key=${geminiApiKey}`,
+          'https://generativelanguage.googleapis.com/v1beta/openai/chat/completions',
           {
             method: 'POST',
             headers: {
@@ -503,7 +568,7 @@ export async function handler(
       }),
       {
         status: 503,
-        headers: { 'Content-Type': 'application/json' },
+        headers: SECURITY_JSON_HEADERS,
       }
     );
   }

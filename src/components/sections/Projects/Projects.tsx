@@ -84,7 +84,7 @@ export const Projects = () => {
                   <a
                     href={project.url}
                     target="_blank"
-                    rel="noreferrer"
+                    rel="noopener noreferrer"
                     className={styles.githubLink}
                     aria-label={`GitHub ${project.name}`}
                   >
@@ -113,7 +113,7 @@ export const Projects = () => {
                   key={repo.name}
                   href={repo.html_url}
                   target="_blank"
-                  rel="noreferrer"
+                  rel="noopener noreferrer"
                   className="group border border-[var(--border)] bg-[var(--surface-inset)] rounded-sm p-2.5 hover:border-[var(--accent)] transition-colors flex flex-col justify-between gap-1.5"
                 >
                   <div className="flex items-center justify-between gap-1">
@@ -145,7 +145,7 @@ export const Projects = () => {
           <a
             href="https://github.com/ElyssonAlvs"
             target="_blank"
-            rel="noreferrer"
+            rel="noopener noreferrer"
             className="inline-flex items-center gap-2 font-mono text-xs font-bold px-3.5 py-2 rounded-sm border border-[var(--border-strong)] bg-[var(--surface-inset)] text-[var(--accent)] hover:border-[var(--accent)] hover:shadow-[3px_3px_0px_var(--accent)] hover:-translate-x-0.5 hover:-translate-y-0.5 transition-all duration-150 w-fit shrink-0"
           >
             <span>

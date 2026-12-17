@@ -68,7 +68,7 @@ export const Contact = () => {
             <a
               href={gmailUrl}
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
               className={styles.link}
             >
               <span>{t.open_gmail}</span>
@@ -80,7 +80,7 @@ export const Contact = () => {
             <a
               href="https://github.com/ElyssonAlvs"
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
               className={styles.link}
             >
               <span>GitHub</span>
@@ -92,7 +92,7 @@ export const Contact = () => {
             <a
               href="https://linkedin.com/in/elysson-alves"
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
               className={styles.link}
             >
               <span>LinkedIn</span>

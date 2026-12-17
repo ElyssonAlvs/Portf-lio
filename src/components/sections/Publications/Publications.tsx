@@ -48,7 +48,7 @@ export const Publications = () => {
                 <a
                   href={pub.url}
                   target="_blank"
-                  rel="noreferrer"
+                  rel="noopener noreferrer"
                   className={styles.paperLink}
                   aria-label={`${t.view_paper} - ${pub.title}`}
                 >

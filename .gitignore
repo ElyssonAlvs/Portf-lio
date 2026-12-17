@@ -15,6 +15,11 @@ dist-ssr
 .env.*
 !.env.example
 
+# Personal source documents (keep local only, not tracked in public repo)
+data/*.pdf
+data/pdf_output.txt
+data/about/raw/
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json

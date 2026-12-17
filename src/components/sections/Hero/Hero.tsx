@@ -156,7 +156,7 @@ export const Hero = ({ setActiveTab }: HeroProps) => {
                 size="sm"
                 className="h-9 px-3 rounded-sm font-mono text-xs border-[1.5px] border-[var(--border-strong)] bg-[var(--surface)] text-[var(--text-primary)] shadow-[3px_3px_0px_var(--border)] hover:border-[var(--accent)] hover:shadow-[5px_5px_0px_var(--accent)] hover:-translate-x-0.5 hover:-translate-y-0.5 transition-all duration-150 whitespace-nowrap gap-1.5"
               >
-                <a href="https://github.com/ElyssonAlvs" target="_blank" rel="noreferrer">
+                <a href="https://github.com/ElyssonAlvs" target="_blank" rel="noopener noreferrer">
                   <GitHubIcon />
                   <span>{tHero.cta_github}</span>
                   <ExternalIcon />
@@ -169,7 +169,7 @@ export const Hero = ({ setActiveTab }: HeroProps) => {
                 size="sm"
                 className="h-9 px-3 rounded-sm font-mono text-xs border-[1.5px] border-[var(--border-strong)] bg-[var(--surface)] text-[var(--text-primary)] shadow-[3px_3px_0px_var(--border)] hover:border-[var(--accent)] hover:shadow-[5px_5px_0px_var(--accent)] hover:-translate-x-0.5 hover:-translate-y-0.5 transition-all duration-150 whitespace-nowrap gap-1.5"
               >
-                <a href="https://linkedin.com/in/elysson-alves" target="_blank" rel="noreferrer">
+                <a href="https://linkedin.com/in/elysson-alves" target="_blank" rel="noopener noreferrer">
                   <LinkedInIcon />
                   <span>{tHero.cta_linkedin}</span>
                   <ExternalIcon />
